@@ -331,7 +331,10 @@ body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring { opacity:1; }
 .loader { position:fixed; inset:0; z-index:120; background:var(--mocha); color:var(--champagne); display:flex; flex-direction:column; justify-content:center; align-items:center; transition:transform .9s cubic-bezier(.77,0,.18,1),visibility .9s; }
 .loader.done { transform:translateY(-105%); visibility:hidden; }
 .easter-egg { position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:24px; background:rgba(0,0,0,.9); }
-.easter-egg[hidden] { display:none; }
+.easter-egg:not([open]) { display:none; }
+.easter-egg { width:100vw; max-width:none; height:100dvh; max-height:none; margin:0; border:0; box-sizing:border-box; cursor:auto; }
+.easter-egg::backdrop { background:rgba(0,0,0,.9); }
+.easter-egg-close { position:absolute; top:24px; right:24px; padding:10px 16px; background:#fff0d8; color:#36291f; border:0; border-radius:6px; cursor:pointer; }
 .easter-egg img { display:block; width:min(335px,90vw); height:auto; max-height:80vh; object-fit:contain; }
 .easter-egg-active { overflow:hidden; }
 .loader-mark { font:italic clamp(5rem,15vw,12rem)/1 var(--serif); letter-spacing:-.1em; }
@@ -443,11 +446,19 @@ html[data-theme="dark"] .interstitial-track i { color:var(--mocha); }
   .loader { display:none; }
 }
 
-  </style>
+  /* Animated project covers retain their original proportions and colors. */
+.project-grid .project-art.animated-cover { height:auto; aspect-ratio:5 / 3; }
+.project-grid .animated-cover .project-media:after { display:none; }
+.project-grid .animated-cover .project-media img { object-fit:contain; filter:none; background:transparent; transform:none; }
+/* Show animated covers in project briefs without a dark overlay. */
+.dialog-media { background:transparent; }
+.dialog-media:after { display:none; }
+.dialog-media img { background:transparent; }
+</style>
 </head>
 <body>
   <div class="loader" aria-hidden="true"><div class="loader-mark">M<span>.</span></div><div class="loader-bottom"><span>Loading....</span><span class="loader-count">2255</span></div><div class="loader-bar"><i></i></div></div>
-  <div class="easter-egg" hidden aria-hidden="true"><img src="Images/mohanlal.png" alt="Mohanlal"></div>
+  <dialog class="easter-egg" aria-label="Mohanlal Easter egg"><img src="Images/mohanlal.png" alt="Mohanlal"><button class="easter-egg-close" type="button" aria-label="Close Easter egg">Close ?</button></dialog>
   <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <header class="topbar">
@@ -483,27 +494,27 @@ html[data-theme="dark"] .interstitial-track i { color:var(--mocha); }
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> 01 / THE PLAYGROUND</p><h2>My<em> Projects.</em></h2></div><p class="section-aside">A few experiments, ideas<br>and things made real.</p></div>
       <div class="project-grid">
         <a class="project-card project-large" href="https://github.com/menonmuralikrishnan-new/news-telegram-bot" target="_blank" rel="noreferrer">
-          <div class="project-art art-data has-media"><div class="project-media" data-media="news-bot"><img src="Images/news-bot/WhatsApp%20Image%202026-11-11%20at%2022.53.11.jpeg" alt="News Telegram Bot message preview" class="is-active"><img src="Images/news-bot/WhatsApp%20Image%202026-11-11%20at%2022.53.21.jpeg" alt="News Telegram Bot second message preview"><span class="media-label">LIVE PREVIEW · NEWS DIGEST</span></div><div class="art-number">01</div><span class="art-caption mono">PYTHON · TELEGRAM</span></div>
+          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/news-bot.svg" alt="News Telegram Bot animated project illustration" width="600" height="360" class="is-active"></div></div>
           <div class="project-info"><div><span class="project-type mono">PYTHON · RSS · AUTOMATION</span><h3>News <em>Telegram Bot</em></h3></div><span class="project-arrow">↗</span></div>
           <p class="project-summary">A news-processing pipeline that fetches, filters, ranks, and selects articles before delivering curated updates to Telegram.</p>
         </a>
         <a class="project-card project-offset" href="https://github.com/menonmuralikrishnan-new/railway-network-operations-backend" target="_blank" rel="noreferrer">
-          <div class="project-art art-systems has-media"><div class="project-media" data-media="railip"><img src="Images/railip/WhatsApp%20Image%202026-07-30%20at%2011.40.16.jpeg" alt="Railway network information screen" class="is-active"><img src="Images/railip/WhatsApp%20Image%202026-07-30%20at%2011.40.26.jpeg" alt="Railway network operations screen"><img src="Images/railip/WhatsApp%20Image%202026-07-30%20at%2011.40.36.jpeg" alt="Railway network inventory screen"><img src="Images/railip/WhatsApp%20Image%202026-07-30%20at%2011.40.46.jpeg" alt="Railway network dashboard screen"><span class="media-label">LIVE PREVIEW · RAILWAY NETWORK OPS</span></div><div class="art-number">02</div><span class="art-caption mono">NODE.JS · MYSQL</span></div>
+          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/railip.svg" alt="Railway Network Operations animated project illustration" width="600" height="360" class="is-active"></div></div>
           <div class="project-info"><div><span class="project-type mono">EXPRESS · MYSQL · REST API</span><h3>Railway Network <em>Operations</em></h3></div><span class="project-arrow">↗</span></div>
           <p class="project-summary">An authenticated network-operations dashboard backend for managing railway LAN, loopback, terminal, and WAN circuit inventory.</p>
         </a>
         <a class="project-card project-large" href="https://github.com/menonmuralikrishnan-new/sdn-topology-change-detector" target="_blank" rel="noreferrer">
-          <div class="project-art art-food has-media"><div class="project-media" data-media="sdn-topology"><img src="Images/sdn-topology/ChatGPT%20Image%20Nov%2011,%202026,%2011_33_56%20PM.png" alt="SDN topology detector terminal output" class="is-active"><img src="Images/sdn-topology/ChatGPT%20Image%20Nov%2011,%202026,%2011_34_13%20PM.png" alt="SDN topology detector event output"><span class="media-label">LIVE PREVIEW · TOPOLOGY EVENTS</span></div><div class="art-number">03</div><span class="art-caption mono">POX + MININET</span></div>
+          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/sdn-topology.svg" alt="SDN Topology Change Detector animated project illustration" width="600" height="360" class="is-active"></div></div>
           <div class="project-info"><div><span class="project-type mono">PYTHON · SOFTWARE-DEFINED NETWORKING</span><h3>SDN Topology <em>Change Detector</em></h3></div><span class="project-arrow">↗</span></div>
           <p class="project-summary">A POX and Mininet-based monitoring script that detects and logs real-time topology changes in SDN environments.</p>
         </a>
         <a class="project-card project-offset" href="https://github.com/menonmuralikrishnan-new/37_climber" target="_blank" rel="noreferrer">
-          <div class="project-art art-data has-media"><div class="project-media" data-media="ladder"><video src="Images/ladder/after_edit.mp4" autoplay muted loop playsinline class="is-active"></video><span class="media-label">PLAYING · 37 CLIMBER</span></div><div class="art-number">04</div><span class="art-caption mono">PYGAME IMPLEMENTATION</span></div>
+          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/ladder.svg" alt="37 Climber animated project illustration" width="600" height="360" class="is-active"></div></div>
           <div class="project-info"><div><span class="project-type mono">PYTHON · GAME DEVELOPMENT</span><h3>37 <em>Climber</em></h3></div><span class="project-arrow">↗</span></div>
           <p class="project-summary">A Python/Pygame implementation of Climber focused on interactive gameplay and game-loop fundamentals.</p>
         </a>
         <a class="project-card project-wide" href="#contact">
-          <div class="project-art art-systems has-media"><div class="project-media" data-media="expense-management"><img src="Images/expense-management/Screenshot%202026-11-11%20232239.png" alt="Expense management login screen" class="is-active"><img src="Images/expense-management/Screenshot%202026-11-11%20232250.png" alt="Expense management dashboard screen"><span class="media-label">LIVE PREVIEW · EXPENSEHUB</span></div><div class="art-number">05</div><span class="art-caption mono">FULL-STACK WEB APPLICATION</span></div>
+          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/expense-management.svg" alt="Expense Tracker animated project illustration" width="600" height="360" class="is-active"></div></div>
           <div class="project-info"><div><span class="project-type mono">REACT · NODE.JS · MYSQL</span><h3>Expense <em>Tracker</em></h3></div><span class="project-arrow">↗</span></div>
           <p class="project-summary">A full-stack personal-finance application built with React, Node.js, Vite, and MySQL for managing income and expenses.</p>
         </a>
@@ -603,6 +614,28 @@ I like having something to work towards, whether it's a project, a new skill or 
     </section>
   </main>
   <script>
+const easterEgg = document.querySelector(".easter-egg");
+const secretWord = "mohanlal";
+let secretBuffer = "";
+document.addEventListener("keydown", event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+  if (event.target?.closest?.("input, textarea, [contenteditable='true']")) return;
+  if (event.key.length !== 1) return;
+  secretBuffer = (secretBuffer + event.key.toLowerCase()).slice(-secretWord.length);
+  if (secretBuffer !== secretWord || !easterEgg) return;
+  secretBuffer = "";
+  if (!easterEgg.open) easterEgg.showModal();
+  document.body.classList.add("easter-egg-active");
+}, true);
+easterEgg?.querySelector(".easter-egg-close")?.addEventListener("click", () => easterEgg.close());
+easterEgg?.addEventListener("click", event => {
+  if (event.target === easterEgg) easterEgg.close();
+});
+easterEgg?.addEventListener("close", () => {
+  document.body.classList.remove("easter-egg-active");
+  secretBuffer = "";
+});
+
 const currentYear = new Date().getFullYear();
 
 const yearElement = document.querySelector("#year");
@@ -616,7 +649,8 @@ if (footerYear) {
   footerYear.textContent = currentYear;
 }
 const themeToggle = document.querySelector(".theme-toggle");
-const savedTheme = localStorage.getItem("portfolio-theme");
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("portfolio-theme"); } catch {}
 const setTheme = theme => {
   const dark = theme === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -629,25 +663,8 @@ const setTheme = theme => {
 setTheme(savedTheme === "dark" ? "dark" : "light");
 themeToggle?.addEventListener("click", () => {
   const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  localStorage.setItem("portfolio-theme", nextTheme);
+  try { localStorage.setItem("portfolio-theme", nextTheme); } catch {}
   setTheme(nextTheme);
-});
-const easterEgg = document.querySelector(".easter-egg");
-let secretBuffer = "";
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && easterEgg && !easterEgg.hidden) {
-    easterEgg.hidden = true;
-    easterEgg.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("easter-egg-active");
-    return;
-  }
-  if (event.key.length !== 1) return;
-  secretBuffer = (secretBuffer + event.key.toLowerCase()).slice(-8);
-  if (secretBuffer !== "mohanlal" || !easterEgg) return;
-  easterEgg.hidden = false;
-  easterEgg.setAttribute("aria-hidden", "false");
-  document.body.classList.add("easter-egg-active");
-  secretBuffer = "";
 });
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".desktop-nav");
@@ -689,49 +706,35 @@ const projectDetails = [
     title: "News Telegram Bot",
     copy: "A Python automation tool that gathers news from RSS feeds, filters and ranks the results, then sends a cleaner, curated selection to Telegram instead of a noisy stream of links. It is useful for turning several updates into one focused digest, with the processing happening before the message reaches the reader.",
     repo: "https://github.com/menonmuralikrishnan-new/news-telegram-bot",
-    media: [
-      ["image", "Images/news-bot/WhatsApp%20Image%202026-11-11%20at%2022.53.11.jpeg", "News Telegram Bot message preview"],
-      ["image", "Images/news-bot/WhatsApp%20Image%202026-11-11%20at%2022.53.21.jpeg", "News Telegram Bot second message preview"]
-    ]
+    media: [["image", "Images/project-covers/news-bot.svg", "News Telegram Bot animated project illustration"]]
   },
   {
     type: "EXPRESS · MYSQL · REST API",
     title: "Railway Network Operations",
     copy: "An authenticated Node.js and MySQL backend for railway network operations. It keeps LAN, loopback, terminal, and WAN circuit information organised and available through a REST API. The project is designed around the practical problem of tracking infrastructure consistently across railway locations and network links.",
     repo: "https://github.com/menonmuralikrishnan-new/railway-network-operations-backend",
-    media: [
-      ["image", "Images/railip/WhatsApp%20Image%202026-07-30%20at%2011.40.16.jpeg", "Railway network information screen"],
-      ["image", "Images/railip/WhatsApp%20Image%202026-07-30%20at%2011.40.26.jpeg", "Railway network operations screen"],
-      ["image", "Images/railip/WhatsApp%20Image%202026-07-30%20at%2011.40.36.jpeg", "Railway network inventory screen"],
-      ["image", "Images/railip/WhatsApp%20Image%202026-07-30%20at%2011.40.46.jpeg", "Railway network dashboard screen"]
-    ]
+    media: [["image", "Images/project-covers/railip.svg", "Railway Network Operations animated project illustration"]]
   },
   {
     type: "PYTHON · SOFTWARE-DEFINED NETWORKING",
     title: "SDN Topology Change Detector",
     copy: "A POX and Mininet monitoring project that watches a software-defined network and records topology changes as they happen, making network behaviour easier to inspect and debug. When switches or links change, the detector provides a simple event trail for understanding what changed in the simulated network.",
     repo: "https://github.com/menonmuralikrishnan-new/sdn-topology-change-detector",
-    media: [
-      ["image", "Images/sdn-topology/ChatGPT%20Image%20Nov%2011,%202026,%2011_33_56%20PM.png", "SDN topology detector terminal output"],
-      ["image", "Images/sdn-topology/ChatGPT%20Image%20Nov%2011,%202026,%2011_34_13%20PM.png", "SDN topology detector event output"]
-    ]
+    media: [["image", "Images/project-covers/sdn-topology.svg", "SDN Topology Change Detector animated project illustration"]]
   },
   {
     type: "PYTHON · GAME DEVELOPMENT",
     title: "37 Climber",
     copy: "A Python and Pygame implementation of a climbing game, built around interactive controls, platform movement, collision handling, and the fundamentals of a real-time game loop. The project focuses on making a small playable system feel responsive while keeping the game logic understandable and easy to extend.",
     repo: "https://github.com/menonmuralikrishnan-new/37_climber",
-    media: [["video", "Images/ladder/after_edit.mp4", "37 Climber gameplay"]]
+    media: [["image", "Images/project-covers/ladder.svg", "37 Climber animated project illustration"]]
   },
   {
     type: "REACT · NODE.JS · MYSQL",
     title: "Expense Tracker",
     copy: "A full-stack personal-finance application for recording income and expenses, built with React and Vite on the frontend, Node.js on the backend, and MySQL for persistent data. It gives users one place to add transactions, review their spending, and keep a clearer picture of their day-to-day money flow.",
     repo: "https://github.com/menonmuralikrishnan-new/WT-ExpenseTracker",
-    media: [
-      ["image", "Images/expense-management/Screenshot%202026-11-11%20232239.png", "Expense management login screen"],
-      ["image", "Images/expense-management/Screenshot%202026-11-11%20232250.png", "Expense management dashboard screen"]
-    ]
+    media: [["image", "Images/project-covers/expense-management.svg", "Expense Tracker animated project illustration"]]
   }
 ];
 const addMediaItem = (container, item, active = false) => {
@@ -760,9 +763,6 @@ const startMediaSlideshow = (container, items) => {
     slides[active]?.classList.add("is-active");
   }, 2800);
 };
-document.querySelectorAll(".project-media[data-media]").forEach(media => {
-  startMediaSlideshow(media, [...media.querySelectorAll("img")].map(() => ["image"]));
-});
 document.querySelectorAll(".project-card").forEach((card, index) => {
   card.addEventListener("click", event => {
     event.preventDefault();
