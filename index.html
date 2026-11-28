@@ -454,6 +454,70 @@ html[data-theme="dark"] .interstitial-track i { color:var(--mocha); }
 .dialog-media { background:transparent; }
 .dialog-media:after { display:none; }
 .dialog-media img { background:transparent; }
+    .scroll-track { position:fixed; z-index:20; top:8vh; right:28px; width:3px; height:84vh; background:#35241f2b; border-radius:20px; }
+    .scroll-progress { position:absolute; inset:0 0 auto; width:100%; height:0; background:var(--amber); border-radius:20px; }
+    .footballer { position:absolute; left:50%; top:0; width:86px; height:112px; transform:translate(-50%,-8px); transition:top .12s linear; }
+    .footballer svg { width:100%; height:100%; overflow:visible; }
+    .scroll-track { right:48px; }
+    .footballer .player-body { animation:none; }
+    .footballer .leg-left,.footballer .leg-right { transform-box:view-box; transform-origin:43px 64px; animation:footwork .7s ease-in-out infinite; }
+    .footballer .leg-right { animation-delay:-.35s; }
+    .footballer .ball { animation:close-control .7s ease-in-out infinite; }
+    .ball-panels { transform-box:view-box; transform-origin:43px 102px; animation:roll .7s linear infinite; }
+    @keyframes footwork { 0%,100% { transform:translateX(0); } 50% { transform:translateX(3px); } }
+    @keyframes close-control { 0%,100% { transform:translateX(-6px); } 50% { transform:translateX(6px); } }
+    .footballer svg { animation:weave 1.4s ease-in-out infinite; }
+    @keyframes weave { 0%,100% { transform:translateX(-5px); } 50% { transform:translateX(5px); } }
+    body.shooting .footballer svg,body.shooting .footballer .ball { animation:none; }
+    body.shooting .footballer .leg-right { animation:kick .42s ease-out forwards; }
+    @keyframes kick { 0% { transform:rotate(0); } 45% { transform:rotate(-18deg); } 100% { transform:rotate(18deg); } }
+    body.ball-away .footballer .ball { visibility:hidden; }
+    .shot-ball { position:fixed; z-index:40; width:14px; height:14px; border:1px solid #35241f; border-radius:50%; background:radial-gradient(circle,#26333c 0 27%,#fff9ec 29% 100%); pointer-events:none; }
+    @keyframes roll { to { transform:rotate(360deg); } }
+    @media(prefers-reduced-motion:reduce) { .footballer * { animation:none !important; } }
+    .player-body { transform-origin:50% 62%; animation:body-sway .55s ease-in-out infinite alternate; }
+    .leg-left,.leg-right,.arm-left,.arm-right { transform-box:fill-box; transform-origin:top center; }
+    .leg-left { animation:leg-left .55s ease-in-out infinite; }
+    .leg-right { animation:leg-right .55s ease-in-out infinite; }
+    .arm-left { transform-box:view-box;transform-origin:29px 33px;animation:arm-left .7s ease-in-out infinite; }
+    .arm-right { transform-box:view-box;transform-origin:58px 33px;animation:arm-right .7s ease-in-out infinite; }
+    .ball { transform-origin:center; animation:ground-dribble .42s linear infinite; }
+    .goal { position:fixed; right:8px; bottom:5vh; width:52px; height:38px; border:3px solid var(--amber); border-bottom:0; opacity:.9; }
+    .net { position:absolute; inset:2px; background:repeating-linear-gradient(45deg,transparent 0 6px,#bd572d44 7px 8px); }
+    .goal-message { position:fixed; right:72px; bottom:5vh; color:var(--amber); font:10px monospace; letter-spacing:.1em; opacity:0; transform:translateY(8px); transition:.35s; }
+    body.goal-scored .goal-message { opacity:1; transform:translateY(0); }
+    body.goal-scored .goal { animation:goal .8s ease-in-out 2; }
+    .hint { position:fixed; right:76px; bottom:5vh; color:var(--amber); font:9px monospace; letter-spacing:.1em; writing-mode:vertical-rl; }
+    @keyframes body-sway { 0%,100% { transform:rotate(-3deg) translateY(1px); } 50% { transform:rotate(4deg) translateY(-2px); } }
+    @keyframes leg-left { 0%,100% { transform:rotate(28deg); } 50% { transform:rotate(-24deg) translate(-2px,2px); } }
+    @keyframes leg-right { 0%,100% { transform:rotate(-25deg) translate(-2px,2px); } 50% { transform:rotate(26deg); } }
+    @keyframes arm-left { 0%,100% { transform:rotate(-9deg); } 50% { transform:rotate(12deg); } }
+    @keyframes arm-right { 0%,100% { transform:rotate(10deg); } 50% { transform:rotate(-11deg); } }
+    @keyframes ground-dribble { 0% { transform:translate(-5px,0) rotate(0); } 25% { transform:translate(5px,1px) rotate(90deg); } 50% { transform:translate(9px,0) rotate(180deg); } 75% { transform:translate(1px,1px) rotate(270deg); } 100% { transform:translate(-5px,0) rotate(360deg); } }
+    @keyframes goal { 50% { transform:scale(1.15); border-color:var(--mocha); } }
+    @media (max-width:640px) { .scroll-track { right:13px; } .footballer { transform:translate(-50%,-8px) scale(.72); transform-origin:top center; } .hint { display:none; } .goal { right:5px; } .goal-message { right:64px; font-size:8px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .player-body,.leg-left,.leg-right,.arm-left,.arm-right,.ball { animation:none; } }
+  
+.scroll-track,.goal,.goal-message{pointer-events:none} .scroll-track{top:100px;height:calc(100dvh - 140px);z-index:21}.goal,.goal-message{z-index:22}@media(max-width:640px){.scroll-track{right:26px}.footballer{transform:translate(-50%,-8px) scale(.55)}.goal{width:32px;right:10px}.goal-message{right:48px}}
+#daily-trivia{display:block;position:relative;z-index:5;max-width:640px;margin:36px 0 44px}
+.footballer { transform:translate(-50%,-8px) scale(.75);transform-origin:top center; }
+@media(max-width:767px),(hover:none) and (pointer:coarse) {
+  .scroll-track,.goal,.goal-message,.shot-ball { display:none !important; }
+}
+.hero { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:5%;align-content:center;min-height:740px;padding-top:65px;padding-bottom:65px; }
+.hero-title-wrap { grid-column:1;grid-row:1;padding-top:0; }
+.hero h1.hero-giant { font-size:clamp(3rem,5.7vw,6.2rem);line-height:1; }
+.hero .line-making { font-size:1em;transform:none;margin-left:0;letter-spacing:-.08em; }
+.hero .line-ordinary { align-self:flex-start;margin:8px 0 0; }
+.hero-bottom { grid-column:1;grid-row:2;margin-top:32px;gap:20px; }
+.hero-bottom .scroll-note { display:none; }
+#daily-trivia { grid-column:2;grid-row:1 / span 2;align-self:center;width:100%;max-width:none;margin:0; }
+@media(max-width:900px) {
+  .hero { grid-template-columns:1fr;min-height:auto;gap:30px;padding-top:65px;padding-bottom:65px; }
+  .hero h1.hero-giant { font-size:clamp(3rem,10vw,6rem); }
+  .hero-bottom { grid-row:2;margin-top:0; }
+  #daily-trivia { grid-column:1;grid-row:3;max-width:640px; }
+}
 </style>
 </head>
 <body>
@@ -483,7 +547,7 @@ html[data-theme="dark"] .interstitial-track i { color:var(--mocha); }
         <p class="hero-description">B.Tech Computer Science student at PES University, Bengaluru, building practical web applications, network tools, and Python projects.</p>
         <a href="#work" class="round-link" aria-label="Scroll to selected work"><span>EXPLORE<br>MY WORK</span><b>↘</b></a>
       </div>
-      <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">IDEAS<br>IN<br>MOTION<span>✳</span></div><div class="orbit-dot"></div></div>
+    <div id="daily-trivia"></div>
     </section>
 
     <section class="ticker" aria-label="Areas of interest"><div class="ticker-track">
@@ -619,7 +683,7 @@ const secretWord = "mohanlal";
 let secretBuffer = "";
 document.addEventListener("keydown", event => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
-  if (event.target?.closest?.("input, textarea, [contenteditable='true']")) return;
+  if (event.composedPath()[0]?.closest?.("input, textarea, [contenteditable='true']")) return;
   if (event.key.length !== 1) return;
   secretBuffer = (secretBuffer + event.key.toLowerCase()).slice(-secretWord.length);
   if (secretBuffer !== secretWord || !easterEgg) return;
@@ -871,5 +935,700 @@ if ("IntersectionObserver" in window && stages.length) {
 }
 
   </script>
+  <div class="scroll-track" aria-hidden="true"><div class="scroll-progress"></div><div class="footballer">
+    <svg viewBox="0 0 86 112" role="img" aria-label="Football player dribbling a ball">
+      
+      <ellipse cx="43" cy="110" rx="24" ry="2" fill="#35241f" opacity=".16"/>
+      <g stroke="#35241f" stroke-width="1.2" stroke-linejoin="round">
+        <g class="leg-left">
+          <path d="M32 60L29 79 27 96 35 96 38 78 41 63" fill="#ba7957"/>
+          <path d="M28 83h9l-2 13h-8z" fill="#f4e8d1"/><path d="M28 86h8" stroke="#bd572d" stroke-width="2"/>
+          <path d="M27 94q6-2 9 2l3 7q-7 3-16 0l1-5z" fill="#222c32"/><path d="M26 99l9 1" stroke="#ead6ad"/>
+        </g>
+        <g class="leg-right">
+          <path d="M46 62L48 80 51 96 59 96 57 77 56 61" fill="#cd8f68"/>
+          <path d="M49 83h9l1 13h-8z" fill="#f4e8d1"/><path d="M50 86h8" stroke="#bd572d" stroke-width="2"/>
+          <path d="M51 95q5-2 8 0l5 7q-7 4-15 1z" fill="#222c32"/><path d="M52 99l8 1" stroke="#ead6ad"/>
+        </g>
+        <g class="arm-left">
+          <path d="M27 32Q24 33 23 39L19 47Q18 51 21 54L27 59 31 54 25 49 32 36Z" fill="#ba7957"/>
+          <path d="M23 40L21 48Q20 50 23 52" fill="none" stroke="#e0a17b" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M27 54Q29 52 31 54L34 57Q35 59 33 61L31 62Q29 63 27 61L25 58Q24 56 26 55Z" fill="#cd8f68"/>
+          <path d="M28 55L30 58M28 60L30 61" fill="none" stroke="#92583e" stroke-width=".7" stroke-linecap="round"/>
+        </g>
+        <g class="arm-right">
+          <path d="M56 32Q60 31 62 37L68 46Q70 50 67 53L61 58 57 54 63 49 54 37Z" fill="#cd8f68"/>
+          <path d="M62 39L66 47Q67 49 65 51" fill="none" stroke="#e8af88" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M58 53Q60 52 62 54L64 57Q64 59 62 61L59 62Q57 62 55 60L54 57Q54 55 56 54Z" fill="#d99b74"/>
+          <path d="M60 55L58 58M58 60L60 61" fill="none" stroke="#92583e" stroke-width=".7" stroke-linecap="round"/>
+        </g>
+        <path d="M30 55h26l3 16-13 1-3-10-3 10-13-2z" fill="#26333c"/>
+        <path d="M30 58l-2 10M55 58l2 10" stroke="#ead6ad" stroke-width="2"/>
+        <path d="M36 24l-10 5-3 12 9 3 1-7-2 22h25l-1-22 3 7 8-4-5-12-11-4z" fill="#cf2638"/>
+        <path d="M36 25l7 7 7-7" fill="#f4e8d1"/>
+        <path d="M34 35l-1 18M53 35l1 18" stroke="#ef5260" stroke-width="2"/>
+        <text x="43" y="50" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="#f4e8d1" stroke="none">7</text>
+        <path d="M39 19v8q4 5 8 0v-8" fill="#ba7957"/>
+        <path d="M34 10q1-9 10-9t10 10l-2 9-8 6-8-5z" fill="#cd8f68"/>
+        <path d="M34 13L32 8q0-8 12-8 12 0 12 9l-3 7-2-8q-8 5-15 1z" fill="#272321"/>
+        <path d="M38 14h2m7 0h2M41 20q3 2 5 0" fill="none" stroke-linecap="round"/>
+      </g>
+      <g class="ball"><circle cx="43" cy="102" r="7" fill="#fff9ec" stroke="#35241f" stroke-width="1"/><g class="ball-panels" fill="#26333c"><path d="M43 98l4 3-2 4h-4l-2-4zM40 95h5l-2 2zM36 102l2-2v5zM48 100l2 2-2 3zM41 108h4l-2-2z"/></g></g>
+    </svg>
+  </div></div>
+  <div class="goal" aria-hidden="true"><div class="net"></div></div><span class="goal-message">GOAL!</span>
+<script>
+(() => {
+const root=document.querySelector('#daily-trivia').attachShadow({mode:'open'});
+root.innerHTML="<style>\n*{box-sizing:border-box}:host{margin:0;display:grid;place-items:center;padding:0;background:transparent;color:#ead6ad;font:14px/1.9 Consolas,monospace}main{width:min(640px,100%)}h1{font:40px Georgia;margin:0 0 24px}section{background:#191614;border:1px solid #725443;border-radius:10px;overflow:hidden;box-shadow:0 22px 70px #160c1855}header{padding:12px 22px;background:#28211d;display:flex;justify-content:space-between;font-size:12px;color:#c6ae99}.screen{padding:24px}#output{white-space:pre-wrap;min-height:160px;overflow-wrap:anywhere}form{display:flex;align-items:center;gap:12px;border-bottom:1px solid #79583e}label,button{color:#df8050}input{background:none;border:0;color:#f4e8d1;font:16px Consolas;width:100%;min-width:0;outline:none;padding:14px 0}form:focus-within{border-color:#df8050}button{border:0;background:none;cursor:pointer;font-size:22px}button:focus-visible{outline:2px solid #df8050}footer{color:#ad9582;font-size:11px;margin-top:16px}\nheader{align-items:center;gap:14px}.window-dots{display:flex;gap:7px;order:3}.window-dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.window-dots i:nth-child(2){background:#febc2e}.window-dots i:nth-child(3){background:#28c840}.terminal-title{flex:1}\n</style><main><section aria-label=\"Trivia terminal\"><header><span class=\"window-dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span><span class=\"terminal-title\">daily rabbit hole</span><span id=\"timer\"></span></header><div class=\"screen\"><div id=\"output\" role=\"status\" aria-live=\"polite\"></div><form id=\"form\"><label for=\"input\">&gt;</label><input id=\"input\" aria-label=\"Command or answer\" placeholder=\"type play or help\" autocomplete=\"off\" maxlength=\"200\"><button aria-label=\"Submit\">↵</button></form></div></section><footer>Saved in this browser · Reset at midnight IST <span id=\"notice\"></span></footer></main>";
+
+// 63 questions: three per day, repeating every 21 days. Edit this list to refresh the cycle.
+const bank = [
+  {
+    "category": "Football",
+    "q": "How many players does one football team start with on the pitch?",
+    "answer": "11",
+    "answers": [
+      "11",
+      "eleven"
+    ]
+  },
+  {
+    "category": "Geography",
+    "q": "Which country is completely surrounded by South Africa?",
+    "answer": "Lesotho",
+    "answers": [
+      "Lesotho"
+    ]
+  },
+  {
+    "category": "Largest / smallest",
+    "q": "What is the smallest country by area?",
+    "answer": "Vatican City",
+    "answers": [
+      "Vatican City",
+      "vatican"
+    ]
+  },
+  {
+    "category": "Who am I?",
+    "q": "I have a trunk and tusks and am the largest living land animal. What animal am I?",
+    "answer": "Elephant",
+    "answers": [
+      "Elephant",
+      "african elephant"
+    ]
+  },
+  {
+    "category": "Movies",
+    "q": "Which film franchise features Jack Sparrow?",
+    "answer": "Pirates of the Caribbean",
+    "answers": [
+      "Pirates of the Caribbean"
+    ]
+  },
+  {
+    "category": "Technology",
+    "q": "What does CPU stand for?",
+    "answer": "Central processing unit",
+    "answers": [
+      "Central processing unit"
+    ]
+  },
+  {
+    "category": "Indian history",
+    "q": "Who was independent India’s first Prime Minister?",
+    "answer": "Jawaharlal Nehru",
+    "answers": [
+      "Jawaharlal Nehru",
+      "nehru",
+      "pandit jawaharlal nehru"
+    ]
+  },
+  {
+    "category": "Bengaluru trivia",
+    "q": "Which Bengaluru botanical garden is known for its Glass House?",
+    "answer": "Lalbagh",
+    "answers": [
+      "Lalbagh",
+      "lal bagh",
+      "lalbagh botanical garden"
+    ]
+  },
+  {
+    "category": "Football",
+    "q": "Which country won the 2010 men’s FIFA World Cup?",
+    "answer": "Spain",
+    "answers": [
+      "Spain"
+    ]
+  },
+  {
+    "category": "Geography",
+    "q": "What is the capital of Japan?",
+    "answer": "Tokyo",
+    "answers": [
+      "Tokyo"
+    ]
+  },
+  {
+    "category": "Largest / smallest",
+    "q": "What is the largest ocean?",
+    "answer": "Pacific Ocean",
+    "answers": [
+      "Pacific Ocean",
+      "pacific"
+    ]
+  },
+  {
+    "category": "Who am I?",
+    "q": "I wrote the plays Hamlet and Macbeth. Who am I?",
+    "answer": "William Shakespeare",
+    "answers": [
+      "William Shakespeare",
+      "shakespeare"
+    ]
+  },
+  {
+    "category": "Movies",
+    "q": "What is the name of the cowboy toy in Toy Story?",
+    "answer": "Woody",
+    "answers": [
+      "Woody",
+      "sheriff woody"
+    ]
+  },
+  {
+    "category": "Technology",
+    "q": "What does HTML stand for?",
+    "answer": "Hypertext markup language",
+    "answers": [
+      "Hypertext markup language",
+      "hyper text markup language"
+    ]
+  },
+  {
+    "category": "Indian history",
+    "q": "In which year did India gain independence?",
+    "answer": "1947",
+    "answers": [
+      "1947"
+    ]
+  },
+  {
+    "category": "Bengaluru trivia",
+    "q": "Bengaluru is the capital of which Indian state?",
+    "answer": "Karnataka",
+    "answers": [
+      "Karnataka"
+    ]
+  },
+  {
+    "category": "Football",
+    "q": "Which country won the 2014 men’s FIFA World Cup?",
+    "answer": "Germany",
+    "answers": [
+      "Germany"
+    ]
+  },
+  {
+    "category": "Geography",
+    "q": "Which ocean lies between Africa and Australia?",
+    "answer": "Indian Ocean",
+    "answers": [
+      "Indian Ocean",
+      "indian"
+    ]
+  },
+  {
+    "category": "Largest / smallest",
+    "q": "What is the largest planet in our solar system?",
+    "answer": "Jupiter",
+    "answers": [
+      "Jupiter"
+    ]
+  },
+  {
+    "category": "Who am I?",
+    "q": "I developed the theory of relativity. Who am I?",
+    "answer": "Albert Einstein",
+    "answers": [
+      "Albert Einstein",
+      "einstein"
+    ]
+  },
+  {
+    "category": "Movies",
+    "q": "Who directed Titanic (1997)?",
+    "answer": "James Cameron",
+    "answers": [
+      "James Cameron",
+      "cameron"
+    ]
+  },
+  {
+    "category": "Technology",
+    "q": "What does RAM stand for?",
+    "answer": "Random access memory",
+    "answers": [
+      "Random access memory"
+    ]
+  },
+  {
+    "category": "Indian history",
+    "q": "Who was the first President of India?",
+    "answer": "Rajendra Prasad",
+    "answers": [
+      "Rajendra Prasad",
+      "dr rajendra prasad"
+    ]
+  },
+  {
+    "category": "Bengaluru trivia",
+    "q": "Which Bengaluru building houses the Karnataka state legislature?",
+    "answer": "Vidhana Soudha",
+    "answers": [
+      "Vidhana Soudha"
+    ]
+  },
+  {
+    "category": "Football",
+    "q": "Which country hosted the 2010 FIFA World Cup?",
+    "answer": "South Africa",
+    "answers": [
+      "South Africa"
+    ]
+  },
+  {
+    "category": "Geography",
+    "q": "Which continent contains the Sahara Desert?",
+    "answer": "Africa",
+    "answers": [
+      "Africa"
+    ]
+  },
+  {
+    "category": "Largest / smallest",
+    "q": "What is the largest living animal?",
+    "answer": "Blue whale",
+    "answers": [
+      "Blue whale",
+      "the blue whale"
+    ]
+  },
+  {
+    "category": "Who am I?",
+    "q": "I am the red planet, named after a Roman god of war. What am I?",
+    "answer": "Mars",
+    "answers": [
+      "Mars"
+    ]
+  },
+  {
+    "category": "Movies",
+    "q": "What is the name of the lion cub protagonist in The Lion King?",
+    "answer": "Simba",
+    "answers": [
+      "Simba"
+    ]
+  },
+  {
+    "category": "Technology",
+    "q": "Which number system uses only 0 and 1?",
+    "answer": "Binary",
+    "answers": [
+      "Binary",
+      "binary system"
+    ]
+  },
+  {
+    "category": "Indian history",
+    "q": "Which Mughal emperor commissioned the Taj Mahal?",
+    "answer": "Shah Jahan",
+    "answers": [
+      "Shah Jahan",
+      "shahjahan"
+    ]
+  },
+  {
+    "category": "Bengaluru trivia",
+    "q": "What is Bengaluru’s metro system called?",
+    "answer": "Namma Metro",
+    "answers": [
+      "Namma Metro",
+      "namma"
+    ]
+  },
+  {
+    "category": "Football",
+    "q": "How many minutes is a standard football match, excluding added time?",
+    "answer": "90",
+    "answers": [
+      "90",
+      "ninety"
+    ]
+  },
+  {
+    "category": "Geography",
+    "q": "Which country is home to the ancient city of Petra?",
+    "answer": "Jordan",
+    "answers": [
+      "Jordan"
+    ]
+  },
+  {
+    "category": "Largest / smallest",
+    "q": "What is the largest hot desert?",
+    "answer": "Sahara",
+    "answers": [
+      "Sahara",
+      "sahara desert",
+      "the sahara"
+    ]
+  },
+  {
+    "category": "Who am I?",
+    "q": "I am a flightless bird native to Antarctica, known for my black-and-white appearance. What am I?",
+    "answer": "Penguin",
+    "answers": [
+      "Penguin",
+      "emperor penguin"
+    ]
+  },
+  {
+    "category": "Movies",
+    "q": "Which fictional school does Harry Potter attend?",
+    "answer": "Hogwarts",
+    "answers": [
+      "Hogwarts",
+      "hogwarts school of witchcraft and wizardry"
+    ]
+  },
+  {
+    "category": "Technology",
+    "q": "Which programming language shares its name with a snake?",
+    "answer": "Python",
+    "answers": [
+      "Python"
+    ]
+  },
+  {
+    "category": "Indian history",
+    "q": "In which year did the Dandi March take place?",
+    "answer": "1930",
+    "answers": [
+      "1930"
+    ]
+  },
+  {
+    "category": "Bengaluru trivia",
+    "q": "Bengaluru’s international airport is named after whom?",
+    "answer": "Kempegowda",
+    "answers": [
+      "Kempegowda",
+      "kempe gowda",
+      "kempegowda i"
+    ]
+  },
+  {
+    "category": "Football",
+    "q": "What colour card sends a player off?",
+    "answer": "Red",
+    "answers": [
+      "Red",
+      "red card"
+    ]
+  },
+  {
+    "category": "Geography",
+    "q": "What is the capital of Australia?",
+    "answer": "Canberra",
+    "answers": [
+      "Canberra"
+    ]
+  },
+  {
+    "category": "Largest / smallest",
+    "q": "What is the smallest planet in our solar system?",
+    "answer": "Mercury",
+    "answers": [
+      "Mercury"
+    ]
+  },
+  {
+    "category": "Who am I?",
+    "q": "I painted the Mona Lisa. Who am I?",
+    "answer": "Leonardo da Vinci",
+    "answers": [
+      "Leonardo da Vinci",
+      "da vinci",
+      "leonardo"
+    ]
+  },
+  {
+    "category": "Movies",
+    "q": "Which Indian film features the song Naatu Naatu?",
+    "answer": "RRR",
+    "answers": [
+      "RRR"
+    ]
+  },
+  {
+    "category": "Technology",
+    "q": "What does USB stand for?",
+    "answer": "Universal serial bus",
+    "answers": [
+      "Universal serial bus"
+    ]
+  },
+  {
+    "category": "Indian history",
+    "q": "Who founded the Maurya Empire?",
+    "answer": "Chandragupta Maurya",
+    "answers": [
+      "Chandragupta Maurya",
+      "chandragupta"
+    ]
+  },
+  {
+    "category": "Bengaluru trivia",
+    "q": "What language is the official language of Karnataka?",
+    "answer": "Kannada",
+    "answers": [
+      "Kannada"
+    ]
+  },
+  {
+    "category": "Football",
+    "q": "Which country does Lionel Messi represent internationally?",
+    "answer": "Argentina",
+    "answers": [
+      "Argentina"
+    ]
+  },
+  {
+    "category": "Geography",
+    "q": "Which country is shaped like a boot?",
+    "answer": "Italy",
+    "answers": [
+      "Italy"
+    ]
+  },
+  {
+    "category": "Largest / smallest",
+    "q": "What is the largest continent by area?",
+    "answer": "Asia",
+    "answers": [
+      "Asia"
+    ]
+  },
+  {
+    "category": "Who am I?",
+    "q": "I am a fictional detective who lives at 221B Baker Street. Who am I?",
+    "answer": "Sherlock Holmes",
+    "answers": [
+      "Sherlock Holmes",
+      "sherlock"
+    ]
+  },
+  {
+    "category": "Movies",
+    "q": "Who directed Jurassic Park (1993)?",
+    "answer": "Steven Spielberg",
+    "answers": [
+      "Steven Spielberg",
+      "spielberg"
+    ]
+  },
+  {
+    "category": "Technology",
+    "q": "What does URL stand for?",
+    "answer": "Uniform resource locator",
+    "answers": [
+      "Uniform resource locator"
+    ]
+  },
+  {
+    "category": "Indian history",
+    "q": "On what date is India’s Republic Day celebrated?",
+    "answer": "26 January",
+    "answers": [
+      "26 January",
+      "january 26",
+      "26 jan",
+      "jan 26"
+    ]
+  },
+  {
+    "category": "Bengaluru trivia",
+    "q": "Which Bengaluru park is officially named Sri Chamarajendra Park?",
+    "answer": "Cubbon Park",
+    "answers": [
+      "Cubbon Park",
+      "cubbon"
+    ]
+  },
+  {
+    "category": "Football",
+    "q": "What is scoring three goals in one match called?",
+    "answer": "Hat trick",
+    "answers": [
+      "Hat trick",
+      "hattrick"
+    ]
+  },
+  {
+    "category": "Geography",
+    "q": "Which mountain range separates France and Spain?",
+    "answer": "Pyrenees",
+    "answers": [
+      "Pyrenees",
+      "the pyrenees"
+    ]
+  },
+  {
+    "category": "Largest / smallest",
+    "q": "What is the largest organ of the human body?",
+    "answer": "Skin",
+    "answers": [
+      "Skin",
+      "the skin"
+    ]
+  },
+  {
+    "category": "Who am I?",
+    "q": "I am a yellow fruit, usually curved, that grows in bunches. What am I?",
+    "answer": "Banana",
+    "answers": [
+      "Banana",
+      "bananas"
+    ]
+  },
+  {
+    "category": "Movies",
+    "q": "What is Batman’s civilian name?",
+    "answer": "Bruce Wayne",
+    "answers": [
+      "Bruce Wayne"
+    ]
+  },
+  {
+    "category": "Technology",
+    "q": "What does PDF stand for?",
+    "answer": "Portable document format",
+    "answers": [
+      "Portable document format"
+    ]
+  },
+  {
+    "category": "Indian history",
+    "q": "Which emperor embraced Buddhism after the Kalinga War?",
+    "answer": "Ashoka",
+    "answers": [
+      "Ashoka",
+      "ashoka the great"
+    ]
+  }
+];
+const $=id=>root.querySelector('#'+id), key='trivia-three-daily-v1';
+const today=()=>new Date(Date.now()+19800000).toISOString().slice(0,10);
+let saved={days:{}},active=null;
+try {const d=JSON.parse(localStorage.getItem(key));if(d?.days)saved=d;}catch{}
+const normal=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+// Allow a small edit (including swapped adjacent letters), without fuzzy-matching numbers.
+function acceptsAnswer(input, expected) {
+  const a=normal(input).replace(/ /g,''), b=normal(expected).replace(/ /g,'');
+  if(a===b) return true;
+  if(/\d/.test(a+b)||Math.min(a.length,b.length)<4) return false;
+  const limit=b.length>=10?2:1;
+  if(Math.abs(a.length-b.length)>limit) return false;
+  const distance=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+  for(let i=0;i<=a.length;i++) distance[i][0]=i;
+  for(let j=0;j<=b.length;j++) distance[0][j]=j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) {
+    distance[i][j]=Math.min(distance[i-1][j]+1,distance[i][j-1]+1,distance[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) distance[i][j]=Math.min(distance[i][j],distance[i-2][j-2]+1);
+  }
+  return distance[a.length][b.length]<=limit;
+}
+const say=s=>$('output').textContent=s;
+function save(){try{localStorage.setItem(key,JSON.stringify(saved));}catch{$('notice').textContent='Storage unavailable; scores last for this visit only.';}}
+function daily(){const day=today();if(!saved.days[day]){const n=Math.floor((Date.now()+19800000)/86400000);saved.days[day]={ids:[0,1,2].map(i=>(n*3+i)%bank.length),results:[]};save();}return saved.days[day];}
+const score=d=>d.results.reduce((s,r)=>s+r.points,0);
+function play(){const d=daily();if(d.results.length===3){say('Done for today. '+score(d)+' points.\nCheck back again tomorrow.\nType days points for history.');return;}d.started ||= Date.now();save();active=today();const q=bank[d.ids[d.results.length]];say('QUESTION '+(d.results.length+1)+'/3 · '+q.category+'\n\n'+q.q);}
+function command(text){
+const cmd=normal(text);
+if(cmd==='help'){say('play / next — daily questions\ntoday — progress\ntotal points — all-time score\ndays points — daily history\n\nCorrect: 100 + up to 50 speed points.\nBonus drops 2 points per second.\nTimers continue until you answer.');return;}
+if(cmd==='total points'){say('Total: '+Object.values(saved.days).reduce((s,d)=>s+score(d),0)+' points');return;}
+if(cmd==='days points'){say(Object.entries(saved.days).sort(([a],[b])=>b.localeCompare(a)).map(([day,d])=>day+'   '+score(d)+' pts   '+d.results.length+'/3 answered').join('\n')||'No history yet. Type play.');return;}
+if(cmd==='today'){const d=daily();say(d.results.length+'/3 answered · '+score(d)+' points\nType play to continue.');return;}
+if(cmd==='play'||cmd==='next'){play();return;}
+if(!active){say('Type play to start, or help for commands.');return;}
+if(active!==today()){active=null;say('New day! Type play for today’s questions.');return;}
+const d=daily(),q=bank[d.ids[d.results.length]],seconds=Math.max(0,(Date.now()-d.started)/1000);
+const correct=q.answers.some(a=>acceptsAnswer(text,a)),points=correct?100+Math.max(0,50-Math.floor(seconds*2)):0;
+d.results.push({points,correct,seconds});delete d.started;save();active=null;$('timer').textContent='';
+say((correct?'Correct!':'Answer: '+q.answer)+'  +'+points+' pts · '+seconds.toFixed(1)+'s\n\n'+(d.results.length<3?'Type next to continue.':'Finished! Today: '+score(d)+' points.\nCheck back again tomorrow.\nType days points for history.'));
+}
+$('form').onsubmit=e=>{e.preventDefault();const text=$('input').value.trim();if(text){$('input').value='';command(text);}};
+setInterval(()=>{if(active&&active!==today()){active=null;say('New day! Type play to begin.');}const start=active?saved.days[active].started:null;$('timer').textContent=start?Math.max(0,(Date.now()-start)/1000).toFixed(1)+'s':'';},100);
+say('Three questions. Every day.\n\nType play to begin, or help.');
+
+
+})();
+(() => {
+
+    const progress = document.querySelector('.scroll-progress');
+    const footballer = document.querySelector('.footballer');
+    let shot = false, kickTimer, flight, shotBall;
+    function resetShot() {
+      clearTimeout(kickTimer);
+      flight?.cancel();
+      shotBall?.remove();
+      document.body.classList.remove('shooting','ball-away','goal-scored');
+      shot = false;
+    }
+    function shoot() {
+      shot = true;
+      document.body.classList.add('shooting');
+      kickTimer = setTimeout(() => {
+        const start = footballer.querySelector('.ball').getBoundingClientRect();
+        const target = document.querySelector('.goal').getBoundingClientRect();
+        shotBall = document.createElement('div');
+        shotBall.className = 'shot-ball';
+        shotBall.setAttribute('aria-hidden','true');
+        shotBall.style.left = `${start.x + start.width / 2 - 7}px`;
+        shotBall.style.top = `${start.y + start.height / 2 - 7}px`;
+        document.body.appendChild(shotBall);
+        document.body.classList.add('ball-away');
+        const dx = target.x + target.width / 2 - start.x - start.width / 2;
+        const dy = target.y + target.height * .65 - start.y - start.height / 2;
+        flight = shotBall.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px) rotate(540deg) scale(.8)`}], {duration:matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 550,easing:'ease-out',fill:'forwards'});
+        flight.onfinish = () => document.body.classList.add('goal-scored');
+      }, 220);
+    }
+    const update = () => {
+      if (matchMedia('(max-width:767px), (hover:none) and (pointer:coarse)').matches) {
+        if (shot) resetShot();
+        return;
+      }
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const ratio = max ? scrollY / max : 0;
+      progress.style.height = `${ratio * 100}%`;
+      const track = document.querySelector('.scroll-track').getBoundingClientRect();
+      const goal = document.querySelector('.goal').getBoundingClientRect();
+      const scale = .75;
+      // Bring the boots to the foot of the goal before starting the kick.
+      const finish = goal.bottom - track.top + 8 - 103 * scale;
+      footballer.style.top = `${Math.min(1, ratio) * Math.max(0, finish)}px`;
+      if (max - scrollY <= 2 && !shot) shoot();
+      if (ratio < .94 && shot) resetShot();
+    };
+    addEventListener('scroll', update, { passive:true });
+    addEventListener('resize', () => { resetShot(); update(); });
+    update();
+  
+})();
+</script>
 </body>
 </html>
