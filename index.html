@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#35241f">
   <meta name="description" content="Portfolio of Muralikrishnan Menon — Computer Science student, developer, and systems enthusiast.">
   <title>Muralikrishnan Menon | Portfolio</title>
@@ -44,6 +45,8 @@ button { font: inherit; }
 .menu-toggle { display:none; border:0; background:none; padding:10px; }
 .theme-toggle { margin-left:auto; margin-right:10px; border:1px solid var(--line); background:transparent; color:var(--ink); width:34px; height:34px; padding:0; display:grid; place-items:center; border-radius:50%; font-size:16px; line-height:1; transition:background .2s,color .2s,transform .2s; }
 .theme-toggle:hover { background:var(--ink); color:var(--paper); transform:rotate(12deg); }
+.theme-toggle svg { width:18px;height:18px;display:block; }
+
 .hero { min-height:720px; background:var(--mocha); color:var(--champagne-light); position:relative; padding-top:30px; overflow:hidden; }
 .section-pad { padding-left:8%; padding-right:8%; }
 .hero-meta { display:flex; justify-content:space-between; color:#b9a18e; font-size:9px; letter-spacing:.06em; }
@@ -518,6 +521,50 @@ html[data-theme="dark"] .interstitial-track i { color:var(--mocha); }
   .hero-bottom { grid-row:2;margin-top:0; }
   #daily-trivia { grid-column:1;grid-row:3;max-width:640px; }
 }
+
+/* Draw decorative stars as shapes so iOS cannot substitute emoji. */
+.interstitial-word { padding-bottom:25px; }
+@media(max-width:640px) { .interstitial-word { padding-bottom:20px; } }
+.interstitial-track i,.ticker-track b,.about-section:before {
+  display:inline-block;width:1em;height:1em;flex-shrink:0;font-size:clamp(2rem,6vw,6rem);
+  background:currentColor;overflow:hidden;text-indent:-9999px;
+  clip-path:polygon(44% 0,56% 0,56% 35%,81% 10%,90% 19%,65% 44%,100% 44%,100% 56%,65% 56%,90% 81%,81% 90%,56% 65%,56% 100%,44% 100%,44% 65%,19% 90%,10% 81%,35% 56%,0 56%,0 44%,35% 44%,10% 19%,19% 10%,44% 35%);
+}
+.ticker-track b { font-size:18px; }
+.about-section:before { content:"";font-size:clamp(2rem,5vw,5rem); }
+.about-section:before { display:none; }
+.sketch-section { --ink-fill:#ead6ad;--fill:100%; }
+html[data-theme="dark"] .sketch-section { --ink-fill:#171312; }
+.sketch-word { position:relative;color:transparent;-webkit-text-stroke:1px var(--ink-fill);padding-right:.08em; }
+.sketch-word:after { content:attr(data-word);position:absolute;inset:0;color:var(--ink-fill);-webkit-text-stroke:0;clip-path:inset(0 calc(100% - var(--fill)) 0 0); }
+.sketch-into { font-family:var(--serif);font-style:italic;font-weight:500;font-size:.65em;color:var(--ink-fill);opacity:.65; }
+html { color-scheme:only light;-webkit-text-size-adjust:100%;text-size-adjust:100%; }
+html[data-theme="dark"] { color-scheme:only dark; }
+@media(max-width:900px) {
+  .hero h1.hero-giant { font-size:clamp(2.3rem,8.7vw,5.5rem);line-height:1.12;letter-spacing:-.025em; }
+  .hero .line-making { letter-spacing:-.025em; }
+  .hero .line-ordinary { letter-spacing:-.025em; }
+  .section-heading h2,.about-section h2,.contact-main h2 { font-size:clamp(2.5rem,10vw,4.5rem);line-height:1.12;letter-spacing:-.025em; }
+  .interstitial-track { line-height:1.15;letter-spacing:-.04em;gap:18px; }
+  .project-info h3,.project-card:hover .project-info h3,.credential-card h3,.blog-placeholder h3 { line-height:1.2;letter-spacing:-.02em; }
+  .hero-description,.project-summary,.credential-card p,.credential-card li { font-size:14px;line-height:1.8; }
+  .hero-description { max-width:100%; }
+  .wordmark { min-width:0;flex:1;letter-spacing:.02em; }
+  .wordmark > span:last-child { white-space:normal;overflow-wrap:anywhere; }
+  .mark,.theme-toggle,.menu-toggle { flex-shrink:0; }
+  .theme-toggle { margin-left:12px; }
+}
+/* Grainy black About background in dark mode only. */
+html[data-theme="dark"] .about-section {
+  background-color:#111112;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.13' filter='url(%23grain)'/%3E%3C/svg%3E");
+  color:#f4e8d1;
+}
+html[data-theme="dark"] .about-section .about-right,
+html[data-theme="dark"] .about-section .about-right p { color:#d1c6b9; }
+html[data-theme="dark"] .about-section .eyebrow { color:#bca58e; }
+html[data-theme="dark"] .about-section h2 em { color:#df8050; }
+
 </style>
 </head>
 <body>
@@ -533,7 +580,7 @@ html[data-theme="dark"] .interstitial-track i { color:var(--mocha); }
       <a href="#contact-links">Contact <span>↘</span></a>
       <a href="#blog">Blog <span>↘</span></a>
     </nav>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾</button>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3A9 9 0 1 0 21 12A8.4 8.4 0 0 1 12 3Z"/></svg></button>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </header>
 
@@ -586,7 +633,7 @@ html[data-theme="dark"] .interstitial-track i { color:var(--mocha); }
       <p class="work-footnote mono">* MORE PROJECTS AND SOURCE CODE AVAILABLE ON GITHUB</p>
     </section>
 
-    <section class="interstitial-word" aria-label="Ideas become things"><p class="mono">A WORK IN PROGRESS, ALWAYS.</p><div class="interstitial-track"><span>IDEAS</span><i>✳</i><span class="interstitial-outline">INTO</span><span>THINGS.</span></div><div class="interstitial-bottom"><span>THINK WILDLY.</span><span>BUILD THOUGHTFULLY. ↗</span></div></section>
+    <section class="interstitial-word sketch-section" aria-label="Ideas into things"><div class="interstitial-track" aria-hidden="true"><span class="sketch-word" data-word="IDEAS">IDEAS</span><span class="sketch-into">INTO</span><span class="sketch-word" data-word="THINGS.">THINGS.</span></div></section>
     <section id="about" class="about-section color-stage">
       <div class="about-left"><p class="eyebrow"><span class="eyebrow-line"></span> 02 / A LITTLE ABOUT ME</p><h2>Too curious<br>to leave things<br><em>alone.</em></h2></div>
       <div class="about-right"><p>I'm a curious person who tends to get invested in the things that interest me. I rarely stop at just knowing how something works; I want to get into it, experiment, understand what's happening behind the scenes and see if there's a better way. One question usually leads to another, and before I know it, I've gone down a rabbit hole I never planned on exploring.
@@ -595,6 +642,7 @@ I like having something to work towards, whether it's a project, a new skill or 
 
       </div>
     </section>
+
 
     <section class="credentials-section section-pad color-stage" aria-label="Skills">
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> 03 / CORE SKILLS</p><h2>Tools I use<br>to <em>build.</em></h2></div><p class="section-aside">A practical stack shaped by<br>web, systems, data, and delivery.</p></div>
@@ -647,17 +695,8 @@ I like having something to work towards, whether it's a project, a new skill or 
       </div>
     </section>
 
-    <section class="process-section section-pad color-stage">
-      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> 05 / HOW I WORK</p><h2>Curiosity<br><em>into creation.</em></h2></div><p class="section-aside">A simple process, open<br>to happy accidents.</p></div>
-      <div class="process-list">
-        <div class="process-item"><span class="process-no mono">01</span><h3>Get curious.</h3><p>Understand before you solve. There's usually more to the problem than meets the eye.</p><span class="process-symbol">↗</span></div>
-        <div class="process-item"><span class="process-no mono">02</span><h3>Make a mess.</h3><p>Try things out, question your assumptions, and learn along the way.</p><span class="process-symbol">✳</span></div>
-        <div class="process-item"><span class="process-no mono">03</span><h3>Make it matter.</h3><p>Keep what works, rethink what doesn't, and don't be afraid to put it out there.</p><span class="process-symbol">↘</span></div>
-      </div>
-    </section>
-
-    <section id="blog" class="blog-section section-pad color-stage">
-      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> 06 / BLOG</p><h2>Notes in<br><em>progress.</em></h2></div><p class="section-aside">A place for future writings</p></div>
+<section id="blog" class="blog-section section-pad color-stage">
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> 05 / BLOG</p><h2>Notes in<br><em>progress.</em></h2></div><p class="section-aside">A place for future writings</p></div>
       <div class="blog-placeholder"><div><span class="project-type mono">COMING SOON</span><h3>Things I am building,<br>learning, and figuring out.</h3></div><span class="project-arrow">↗</span></div>
     </section>
 
@@ -671,7 +710,7 @@ I like having something to work towards, whether it's a project, a new skill or 
     </dialog>
 
     <section id="contact" class="contact-section section-pad color-stage">
-      <div class="contact-top mono"><span>07 / Connect</span><span>GOOD THINGS START WITH A HELLO</span></div>
+      <div class="contact-top mono"><span>06 / Connect</span><span>GOOD THINGS START WITH A HELLO</span></div>
       <div class="contact-main"><p class="eyebrow"><span class="eyebrow-line"></span> OPEN TO INTERNSHIPS, COLLABORATION & OPPORTUNITIES</p><h2>Would be lovely<br>to hear from <em>you.</em></h2><a class="contact-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=menonmuralikrishnan@gmail.com" target="_blank" rel="noopener noreferrer"><span>MENONMURALIKRISHNAN@GMAIL.COM</span><b>↗</b></a><a class="resume-button" href="resume.pdf" target="_blank" rel="noreferrer">VIEW RESUME <span>↗</span></a></div>
       <div id="contact-links" class="contact-bottom"><div><a href="https://github.com/menonmuralikrishnan-new" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/in/muralikrishnan-menon-7ba79433b/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="#home">BACK TO TOP ↑</a></div></div>
       <div class="copyryt"><span>© <span id="year-footer">2026</span> · Muralikrishnan Menon</span></div>
@@ -700,6 +739,24 @@ easterEgg?.addEventListener("close", () => {
   secretBuffer = "";
 });
 
+(() => {
+  const section = document.querySelector('.sketch-section');
+  const words = section.querySelectorAll('.sketch-word');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let pending = false;
+  const clamp = n => Math.max(0, Math.min(1, n));
+  const draw = () => {
+    pending = false;
+    const progress = reduced.matches ? 1 : clamp((innerHeight * .95 - section.getBoundingClientRect().top) / (innerHeight * .85));
+    words[0].style.setProperty('--fill', `${clamp(progress / .55) * 100}%`);
+    words[1].style.setProperty('--fill', `${clamp((progress - .3) / .7) * 100}%`);
+  };
+  const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule);
+  reduced.addEventListener('change', schedule);
+  draw();
+})();
 const currentYear = new Date().getFullYear();
 
 const yearElement = document.querySelector("#year");
@@ -719,7 +776,9 @@ const setTheme = theme => {
   const dark = theme === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   if (themeToggle) {
-    themeToggle.textContent = dark ? "☀" : "☾";
+    themeToggle.innerHTML = dark
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3A9 9 0 1 0 21 12A8.4 8.4 0 0 1 12 3Z"/></svg>';
     themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     themeToggle.setAttribute("aria-pressed", String(dark));
   }
