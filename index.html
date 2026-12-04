@@ -46,6 +46,33 @@ button { font: inherit; }
 .theme-toggle { margin-left:auto; margin-right:10px; border:1px solid var(--line); background:transparent; color:var(--ink); width:34px; height:34px; padding:0; display:grid; place-items:center; border-radius:50%; font-size:16px; line-height:1; transition:background .2s,color .2s,transform .2s; }
 .theme-toggle:hover { background:var(--ink); color:var(--paper); transform:rotate(12deg); }
 .theme-toggle svg { width:18px;height:18px;display:block; }
+@media(max-width:640px) {
+  .topbar .theme-toggle {
+    position:relative;align-self:flex-start;margin-top:23px;width:44px;height:44px;
+    border:0;border-radius:0;background:transparent;color:var(--ink);
+    touch-action:none;user-select:none;-webkit-user-select:none;
+    transform:translate(var(--cord-x,0px),var(--cord-pull,0px));
+    transition:none;
+  }
+  .topbar .theme-toggle:before {
+    content:"";position:absolute;left:21px;bottom:33px;width:2px;
+    height:var(--cord-length,35px);transform-origin:bottom center;transform:rotate(var(--cord-angle,0deg));
+    background:repeating-linear-gradient(to bottom,var(--muted) 0 3px,var(--amber-light) 3px 5px);
+    pointer-events:none;
+  }
+  .topbar .theme-toggle:after {
+    content:"";position:absolute;inset:9px;border-radius:45% 45% 50% 50%;
+    background:var(--paper);border:1.5px solid var(--amber);z-index:-1;
+    box-shadow:0 3px 7px #0002;
+  }
+  .topbar .theme-toggle svg { width:14px;height:14px;pointer-events:none;transform:rotate(var(--cord-sway,0deg)); }
+  .topbar .theme-toggle.is-pulling { transition:none; }
+  .topbar .theme-toggle.is-armed:after { background:var(--amber-light); }
+  .topbar .theme-toggle:focus-visible { outline:2px solid var(--amber);outline-offset:2px; }
+}
+@media(max-width:640px) and (prefers-reduced-motion:reduce) {
+  .topbar .theme-toggle { transition:none; }
+}
 
 .hero { min-height:720px; background:var(--mocha); color:var(--champagne-light); position:relative; padding-top:30px; overflow:hidden; }
 .section-pad { padding-left:8%; padding-right:8%; }
@@ -565,9 +592,44 @@ html[data-theme="dark"] .about-section .about-right p { color:#d1c6b9; }
 html[data-theme="dark"] .about-section .eyebrow { color:#bca58e; }
 html[data-theme="dark"] .about-section h2 em { color:#df8050; }
 
+/* Holiday accents: decorative only, with no hit targets over the page. */
+.holiday-garland { position:fixed;inset:0 0 auto;height:30px;z-index:31;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%2032%22%3E%3Cpath%20d%3D%22M0%205Q60%2025%20120%207T240%205%22%20fill%3D%22none%22%20stroke%3D%22%23304e3b%22%20stroke-width%3D%225%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2346654a%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M0%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M12%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M24%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M36%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M48%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M60%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M72%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M84%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M96%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M108%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M120%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M132%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M144%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M156%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M168%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M180%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M192%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M204%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M216%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3Cpath%20d%3D%22M228%205l10%2013m-6-14l12%208m-7-10l10%203%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23a3333d%22%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%2216%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%229%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat-x;background-size:240px 32px; }
+.holiday-ornament { position:absolute;top:8px;width:15px;height:29px;transform-origin:50% 0;animation:holiday-sway 6s ease-in-out infinite alternate; }
+.holiday-ornament:before { content:"";display:block;width:1px;height:12px;background:#b69b66;margin:auto; }
+.holiday-ornament:after { content:"";display:block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#dc8c82,#8e2936 65%);border-top:2px solid #c4a46b; }
+.holiday-ornament.one { left:32%; }.holiday-ornament.two { left:70%;animation-delay:-3s; }
+.holiday-ornament.bell { left:53%; }
+.holiday-ornament.bell:after { border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#9c783b,#e4c78b,#b38b46);border-bottom:3px solid #8d6933; }
+.holiday-gifts { display:block;width:110px;height:65px;margin:22px auto 8px;pointer-events:none; }
+@keyframes holiday-sway { from { transform:rotate(-5deg); } to { transform:rotate(5deg); } }
+@media(max-width:640px) {
+ .holiday-garland { height:22px;background-size:180px 24px; }
+ .holiday-ornament { top:3px;transform:scale(.75);animation:none; }
+ .holiday-ornament.two { display:none; }
+ .topbar .theme-toggle:after { background:radial-gradient(circle at 30% 25%,#c26066,#812b38 70%);border-color:#d6b77d;border-top-width:3px;border-radius:50%; }
+ .topbar .theme-toggle { color:#fff0ce; }
+ .topbar .theme-toggle.is-armed:after { background:#ad3e4e;box-shadow:0 0 10px #d6b77d66; }
+ .holiday-gifts { width:88px;height:52px; }
+}
+.holiday-desktop { display:none; }
+@media(min-width:901px) {
+ .holiday-garland { height:42px;background-size:300px 40px; }
+ .holiday-ornament { top:12px;width:20px;height:40px; }
+ .holiday-ornament:before { height:16px; }
+ .holiday-ornament:after { width:20px;height:20px; }
+ .holiday-desktop { display:block; }
+ .holiday-ornament.four { left:16%;animation-delay:-1s; }
+ .holiday-ornament.five { left:86%;animation-delay:-4s; }
+ .holiday-ornament.four:after { background:radial-gradient(circle at 30% 25%,#f0d69e,#ad8245 70%); }
+ .holiday-ornament.five:after { background:radial-gradient(circle at 30% 25%,#72936a,#284e3d 70%); }
+ .holiday-gifts { width:160px;height:95px;margin-top:30px; }
+ .topbar .theme-toggle { border-color:#c5a66a;box-shadow:0 0 0 3px #c5a66a12; }
+}
+@media(prefers-reduced-motion:reduce) { .holiday-ornament { animation:none; } }
 </style>
 </head>
 <body>
+  <div class="holiday-garland" aria-hidden="true"><i class="holiday-ornament one"></i><i class="holiday-ornament bell"></i><i class="holiday-ornament two"></i><i class="holiday-ornament four holiday-desktop"></i><i class="holiday-ornament five holiday-desktop"></i></div>
   <div class="loader" aria-hidden="true"><div class="loader-mark">M<span>.</span></div><div class="loader-bottom"><span>Loading....</span><span class="loader-count">2255</span></div><div class="loader-bar"><i></i></div></div>
   <dialog class="easter-egg" aria-label="Mohanlal Easter egg"><img src="Images/mohanlal.png" alt="Mohanlal"><button class="easter-egg-close" type="button" aria-label="Close Easter egg">Close ?</button></dialog>
   <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
@@ -713,6 +775,14 @@ I like having something to work towards, whether it's a project, a new skill or 
       <div class="contact-top mono"><span>06 / Connect</span><span>GOOD THINGS START WITH A HELLO</span></div>
       <div class="contact-main"><p class="eyebrow"><span class="eyebrow-line"></span> OPEN TO INTERNSHIPS, COLLABORATION & OPPORTUNITIES</p><h2>Would be lovely<br>to hear from <em>you.</em></h2><a class="contact-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=menonmuralikrishnan@gmail.com" target="_blank" rel="noopener noreferrer"><span>MENONMURALIKRISHNAN@GMAIL.COM</span><b>↗</b></a><a class="resume-button" href="resume.pdf" target="_blank" rel="noreferrer">VIEW RESUME <span>↗</span></a></div>
       <div id="contact-links" class="contact-bottom"><div><a href="https://github.com/menonmuralikrishnan-new" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/in/muralikrishnan-menon-7ba79433b/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="#home">BACK TO TOP ↑</a></div></div>
+      <svg class="holiday-gifts" viewBox="0 0 110 65" aria-hidden="true">
+        <ellipse cx="55" cy="60" rx="51" ry="3" fill="#000" opacity=".15"/>
+        <rect x="7" y="29" width="32" height="30" rx="2" fill="#405e48"/><path d="M23 29v30M7 36h32" stroke="#dcc18c" stroke-width="4"/>
+        <rect x="36" y="20" width="38" height="39" rx="2" fill="#923742"/><path d="M55 20v39M36 29h38" stroke="#dcc18c" stroke-width="5"/>
+        <path d="M55 20C30-1 35 30 55 20C77-1 78 29 55 20" fill="none" stroke="#dcc18c" stroke-width="3"/>
+        <rect x="72" y="38" width="30" height="21" rx="2" fill="#c5a66a"/><path d="M87 38v21M72 45h30" stroke="#923742" stroke-width="4"/>
+        <path d="M23 29C8 15 9 35 23 29C37 13 40 35 23 29M87 38C73 26 75 43 87 38C102 24 103 44 87 38" fill="none" stroke="#dcc18c" stroke-width="2"/>
+      </svg>
       <div class="copyryt"><span>© <span id="year-footer">2026</span> · Muralikrishnan Menon</span></div>
     </section>
   </main>
@@ -784,6 +854,73 @@ const setTheme = theme => {
   }
 };
 setTheme(savedTheme === "dark" ? "dark" : "light");
+// The existing accessible theme button becomes a pull cord on phones.
+(() => {
+  const phone = matchMedia('(max-width:640px)');
+  let pointer = null, startY = 0, distance = 0, suppressUntil = 0;
+  let y=0,velocity=0,frame=0,last=0,startX=0,sway=0,x=0,vx=0;
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const paint=()=>{
+    themeToggle.style.setProperty('--cord-pull',`${y}px`);
+    themeToggle.style.setProperty('--cord-x',`${x}px`);
+    themeToggle.style.setProperty('--cord-length',`${Math.hypot(x,35+y)}px`);
+    themeToggle.style.setProperty('--cord-angle',`${-Math.atan2(x,35+y)*180/Math.PI}deg`);
+    sway=x*.45;
+    themeToggle.style.setProperty('--cord-sway',`${sway}deg`);
+  };
+  const settle=time=>{
+    const dt=Math.min((time-last)/1000, .025);last=time;
+    velocity+=(-155*y-14*velocity)*dt;
+    vx+=(-85*x-8*vx)*dt;
+    y+=velocity*dt;x+=vx*dt;
+    if(Math.abs(y)<.08 && Math.abs(velocity)<.3 && Math.abs(x)<.08 && Math.abs(vx)<.3){y=0;x=0;vx=0;velocity=0;sway=0;frame=0;paint();return;}
+    paint();frame=requestAnimationFrame(settle);
+  };
+  const label = () => { themeToggle.title = phone.matches ? 'Pull down and release to switch theme (or tap)' : 'Switch theme'; };
+  const reset = () => {
+    pointer = null;distance = 0;
+    themeToggle.classList.remove('is-pulling','is-armed');
+    cancelAnimationFrame(frame);
+    if(reduced.matches||!phone.matches){y=0;x=0;vx=0;velocity=0;sway=0;paint();return;}
+    last=performance.now();frame=requestAnimationFrame(settle);
+  };
+  themeToggle.addEventListener('pointerdown', event => {
+    if (!phone.matches || !event.isPrimary || event.button !== 0) return;
+    pointer = event.pointerId;startY = event.clientY;distance = 0;
+    cancelAnimationFrame(frame);velocity=0;vx=0;startX=event.clientX-x;startY=event.clientY+130*Math.log(Math.max(.01,1-y/105));last=performance.now();
+    themeToggle.setPointerCapture(pointer);
+    themeToggle.classList.add('is-pulling');
+  });
+  themeToggle.addEventListener('pointermove', event => {
+    if (event.pointerId !== pointer) return;
+    distance = Math.max(0,event.clientY-startY);
+    const now=performance.now(),next=105*(1-Math.exp(-distance/130));
+    const dt=Math.max(.008,(now-last)/1000);
+    velocity=.5*velocity+.5*Math.max(-350,Math.min(350,(next-y)/dt));
+    const nextX=22*Math.tanh((event.clientX-startX)/45);
+    vx=.5*vx+.5*Math.max(-180,Math.min(180,(nextX-x)/dt));
+    x=nextX;y=next;last=now;paint();
+    themeToggle.classList.toggle('is-armed',distance >= 45);
+  });
+  themeToggle.addEventListener('pointerup', event => {
+    if (event.pointerId !== pointer) return;
+    const toggle = distance >= 45;
+    if (Math.abs(event.clientY-startY) > 6 || Math.abs(event.clientX-startX)>6) suppressUntil = performance.now()+600;
+    reset();
+    if (toggle) {
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('portfolio-theme',theme); } catch {}
+      setTheme(theme);
+    }
+  });
+  themeToggle.addEventListener('pointercancel', () => { suppressUntil=performance.now()+600;reset(); });
+  themeToggle.addEventListener('lostpointercapture', () => { if(pointer!==null)reset(); });
+  themeToggle.addEventListener('click', event => {
+    if (event.detail !== 0 && performance.now() < suppressUntil) { event.preventDefault();event.stopImmediatePropagation(); }
+  },true);
+  phone.addEventListener('change', () => { reset();label(); });
+  label();
+})();
 themeToggle?.addEventListener("click", () => {
   const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   try { localStorage.setItem("portfolio-theme", nextTheme); } catch {}
@@ -1031,6 +1168,16 @@ if ("IntersectionObserver" in window && stages.length) {
         <path d="M34 10q1-9 10-9t10 10l-2 9-8 6-8-5z" fill="#cd8f68"/>
         <path d="M34 13L32 8q0-8 12-8 12 0 12 9l-3 7-2-8q-8 5-15 1z" fill="#272321"/>
         <path d="M38 14h2m7 0h2M41 20q3 2 5 0" fill="none" stroke-linecap="round"/>
+        <!-- Christmas cap and a short knitted shawl; face and number stay clear. -->
+        <path d="M33 5Q35-12 46-13Q57-13 61 2L55 1Q51-5 49-4L53 5Z" fill="#b52c3c" stroke="#722936"/>
+        <path d="M36 2Q39-8 46-10" fill="none" stroke="#e16b71" stroke-width="1.5"/>
+        <rect x="32" y="3" width="23" height="6" rx="3" fill="#fff2d9" stroke="#d4c3a7"/>
+        <circle cx="60" cy="3" r="4" fill="#fff2d9" stroke="#d4c3a7"/>
+        <path d="M49 28Q58 31 61 42L55 44Q54 36 46 33Z" fill="#315a43" stroke="#234332"/>
+        <path d="M54 33l5-1m-3 7 5-1" stroke="#e2c58f" stroke-width="2"/>
+        <path d="M55 44l1 3m2-4 1 3m2-4 1 3" stroke="#e2c58f" stroke-width="1"/>
+        <path d="M35 24Q43 30 52 24L54 30Q44 37 33 30Z" fill="#315a43" stroke="#234332"/>
+        <path d="M36 28Q44 33 51 28" fill="none" stroke="#e2c58f" stroke-width="1.5"/>
       </g>
       <g class="ball"><circle cx="43" cy="102" r="7" fill="#fff9ec" stroke="#35241f" stroke-width="1"/><g class="ball-panels" fill="#26333c"><path d="M43 98l4 3-2 4h-4l-2-4zM40 95h5l-2 2zM36 102l2-2v5zM48 100l2 2-2 3zM41 108h4l-2-2z"/></g></g>
     </svg>
