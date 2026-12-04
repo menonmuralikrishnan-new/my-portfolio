@@ -369,6 +369,22 @@ body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring { opacity:1; }
 .easter-egg-active { overflow:hidden; }
 .loader-mark { font:italic clamp(5rem,15vw,12rem)/1 var(--serif); letter-spacing:-.1em; }
 .loader-mark span { color:var(--amber-light); }
+.skill-cloud button { border:1px solid var(--line);border-radius:30px;padding:11px 14px;min-height:40px;background:transparent;color:var(--ink);font:10px var(--mono);letter-spacing:.03em; }
+.skill-cloud button:hover,.skill-cloud button[aria-expanded="true"] { background:var(--amber);color:#fff4e4;border-color:var(--amber); }
+.skill-cloud button:focus-visible,.skill-project:focus-visible { outline:2px solid var(--amber-light);outline-offset:4px; }
+.skill-evidence { border-top:1px solid var(--line);padding-top:18px;margin-top:18px; }
+.skill-evidence h4 { margin:0 0 12px;font:500 18px var(--sans); }
+.skill-project { display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);padding:14px;color:var(--ink);margin:8px 0; }
+.skill-project strong { display:block;font:500 16px var(--serif); }
+.skill-project small { display:block;font:12px/1.7 var(--sans);color:var(--muted);margin-top:6px; }
+.skill-project:hover { border-color:var(--amber); }
+.loader-mark { position:relative; }
+.loader-hat { position:absolute;width:.62em;height:.48em;left:-.04em;top:-.25em;overflow:visible;transform-origin:50% 90%;animation:loader-hat-settle 1.1s ease-out both; }
+.loader-spark { position:absolute;width:7px;height:7px;border-radius:50%;background:#ead6ad;box-shadow:0 0 12px #ead6ad66;animation:loader-sparkle 1.3s ease-in-out infinite alternate; }
+.loader-spark.one { left:-25%;top:30%; }.loader-spark.two { right:-28%;top:5%;animation-delay:-.6s; }.loader-spark.three { right:-12%;bottom:8%;animation-delay:-.3s;width:4px;height:4px; }
+.loader.done .loader-hat,.loader.done .loader-spark { animation-play-state:paused; }
+@keyframes loader-hat-settle { 0% { transform:translateY(-14px) rotate(-16deg);opacity:0; } 55% { transform:translateY(2px) rotate(6deg);opacity:1; } 100% { transform:translateY(0) rotate(-5deg);opacity:1; } }
+@keyframes loader-sparkle { from { opacity:.2;transform:scale(.6); } to { opacity:.85;transform:scale(1); } }
 .loader-bottom { position:absolute; bottom:34px; left:6%; right:6%; display:flex; justify-content:space-between; font:9px var(--mono); letter-spacing:.1em; color:#b9a18e; }
 .loader-bar { position:absolute; bottom:0; left:0; height:3px; width:100%; background:#ead6ad22; }
 .loader-bar i { display:block; width:0; height:100%; background:var(--amber-light); animation:loadbar 1.3s cubic-bezier(.6,0,.2,1) forwards; }
@@ -626,11 +642,23 @@ html[data-theme="dark"] .about-section h2 em { color:#df8050; }
  .topbar .theme-toggle { border-color:#c5a66a;box-shadow:0 0 0 3px #c5a66a12; }
 }
 @media(prefers-reduced-motion:reduce) { .holiday-ornament { animation:none; } }
+.photo-section{padding:85px 0;background:var(--mocha);color:#f4e8d1}.photo-section .eyebrow,.photo-section .section-aside{color:#c7b3a1}.photo-strip{display:flex;gap:28px;overflow-x:auto;padding:10px 8% 30px;scrollbar-width:thin}.photo-strip figure{flex:0 0 clamp(260px,38vw,500px);margin:0}.photo-strip figure:nth-child(even){padding-top:35px}.photo-strip img{display:block;width:100%;height:360px;object-fit:cover;border-radius:3px;background:#4a3027}.photo-strip figcaption{padding-top:12px;font:12px/1.8 var(--mono)}.photo-strip small{display:block;color:#c7b3a1}.photo-controls{padding:0 8% 20px}.photo-controls button{background:none;border:1px solid #c7b3a1;color:#f4e8d1;padding:10px 16px;border-radius:20px}@media(max-width:640px){.photo-strip figure{flex-basis:76vw}.photo-strip img{height:290px}}
+
+.photo-trail{position:relative;height:420px;margin:0 4%;overflow:hidden;isolation:isolate;border:1px solid #c7b3a133;border-radius:8px;touch-action:pan-y;outline-offset:4px}
+.photo-trail:focus-visible{outline:2px solid #df8050}
+.trail-hint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font:italic clamp(22px,4vw,40px) var(--serif);color:#c7b3a1;pointer-events:none}
+.trail-hint small{font:10px/1.8 var(--mono);margin-top:16px}
+.trail-layer{position:absolute;inset:0;pointer-events:none}
+.trail-photo{position:absolute;width:auto;height:auto;max-width:220px;max-height:270px;border:0;padding:0;background:none;box-shadow:none;pointer-events:none}
+.trail-credit{margin:18px 8% 0;font:10px/1.8 var(--mono);color:#c7b3a1}
+.trail-credit a{text-decoration:underline}
+@media(max-width:640px){.photo-trail{height:320px}.trail-photo{max-width:165px;max-height:205px}}
+
 </style>
 </head>
 <body>
   <div class="holiday-garland" aria-hidden="true"><i class="holiday-ornament one"></i><i class="holiday-ornament bell"></i><i class="holiday-ornament two"></i><i class="holiday-ornament four holiday-desktop"></i><i class="holiday-ornament five holiday-desktop"></i></div>
-  <div class="loader" aria-hidden="true"><div class="loader-mark">M<span>.</span></div><div class="loader-bottom"><span>Loading....</span><span class="loader-count">2255</span></div><div class="loader-bar"><i></i></div></div>
+  <div class="loader" aria-hidden="true"><div class="loader-mark">M<span>.</span><svg class="loader-hat" viewBox="0 0 100 76"><path d="M10 56Q16 12 44 9Q71 4 88 43L76 47Q62 25 57 34L68 57Z" fill="#b52c3c" stroke="#772833" stroke-width="2"/><path d="M22 45Q28 20 43 17" fill="none" stroke="#e17a7e" stroke-width="3" stroke-linecap="round"/><rect x="6" y="52" width="67" height="16" rx="8" fill="#fff1d8"/><circle cx="85" cy="47" r="11" fill="#fff1d8"/></svg><i class="loader-spark one"></i><i class="loader-spark two"></i><i class="loader-spark three"></i></div><div class="loader-bottom"><span>Loading....</span><span class="loader-count">2255</span></div><div class="loader-bar"><i></i></div></div>
   <dialog class="easter-egg" aria-label="Mohanlal Easter egg"><img src="Images/mohanlal.png" alt="Mohanlal"><button class="easter-egg-close" type="button" aria-label="Close Easter egg">Close ?</button></dialog>
   <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
@@ -762,6 +790,7 @@ I like having something to work towards, whether it's a project, a new skill or 
       <div class="blog-placeholder"><div><span class="project-type mono">COMING SOON</span><h3>Things I am building,<br>learning, and figuring out.</h3></div><span class="project-arrow">↗</span></div>
     </section>
 
+<section class="photo-section" aria-label="Photography"><div class="section-heading section-pad"><div><p class="eyebrow">06 / THROUGH MY LENS</p><h2>A different<br>kind of <em>focus.</em></h2></div><p class="section-aside">A few moments I stopped to capture.</p></div><div class="photo-trail" tabindex="0" role="button" aria-label="Reveal my photographs. Move your pointer, tap, or press Enter."><p class="trail-hint">A few frames, wherever you wander.<small>Move here · tap to reveal · Enter for another</small></p><div class="trail-layer" aria-hidden="true"></div></div></section>
     <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
       <div class="dialog-inner">
         <div class="dialog-top"><div><span class="project-type mono" id="dialog-type"></span><h3 id="dialog-title"></h3></div><button class="dialog-close" type="button" aria-label="Close project details">×</button></div>
@@ -772,7 +801,7 @@ I like having something to work towards, whether it's a project, a new skill or 
     </dialog>
 
     <section id="contact" class="contact-section section-pad color-stage">
-      <div class="contact-top mono"><span>06 / Connect</span><span>GOOD THINGS START WITH A HELLO</span></div>
+      <div class="contact-top mono"><span>07 / Connect</span><span>GOOD THINGS START WITH A HELLO</span></div>
       <div class="contact-main"><p class="eyebrow"><span class="eyebrow-line"></span> OPEN TO INTERNSHIPS, COLLABORATION & OPPORTUNITIES</p><h2>Would be lovely<br>to hear from <em>you.</em></h2><a class="contact-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=menonmuralikrishnan@gmail.com" target="_blank" rel="noopener noreferrer"><span>MENONMURALIKRISHNAN@GMAIL.COM</span><b>↗</b></a><a class="resume-button" href="resume.pdf" target="_blank" rel="noreferrer">VIEW RESUME <span>↗</span></a></div>
       <div id="contact-links" class="contact-bottom"><div><a href="https://github.com/menonmuralikrishnan-new" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/in/muralikrishnan-menon-7ba79433b/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="#home">BACK TO TOP ↑</a></div></div>
       <svg class="holiday-gifts" viewBox="0 0 110 65" aria-hidden="true">
@@ -1046,6 +1075,51 @@ projectDialog?.addEventListener("close", restoreCursor);
 projectDialog?.addEventListener("click", event => {
   if (event.target === projectDialog) projectDialog.close();
 });
+
+// Connect skill tags to evidence in the portfolio's project briefs.
+(() => {
+  const section=document.querySelector('section[aria-label="Skills"]');
+  const mappings={
+    'PYTHON':[0,2,3], 'JAVASCRIPT':[1,4], 'REACT':[4], 'NODE.JS':[1,4],
+    'REST APIS':[1], 'API INTEGRATION':[0], 'BACKEND ARCHITECTURE':[1,4],
+    'MYSQL':[1,4], 'SQL':[1,4], 'DATABASE DESIGN':[1,4], 'DATA MODELLING':[1,4],
+    'NETWORKING':[1,2], 'SDN':[2], 'OSPF':[1], 'API SECURITY':[1],
+    'SCRIPTING':[0,2], 'API AUTOMATION':[0]
+  };
+  const evidence=[
+    'Python processes RSS articles and delivers selected updates to Telegram.',
+    'An authenticated Node.js REST API backed by MySQL manages railway network inventory. The internship work also included OSPF-area validation.',
+    'Python with POX and Mininet detects and logs changes to a software-defined network.',
+    'Python and Pygame power the game loop and interactive gameplay.',
+    'React and JavaScript provide the interface, with Node.js and MySQL behind the finance application.'
+  ];
+  let selected=null;
+  section.querySelectorAll('.credential-card').forEach((card,index)=>{
+    const panel=document.createElement('div');panel.className='skill-evidence';panel.id=`skill-evidence-${index}`;panel.hidden=true;panel.setAttribute('aria-live','polite');card.append(panel);
+    card.querySelectorAll('.skill-cloud span').forEach(tag=>{
+      const skill=tag.textContent.trim();
+      if (!mappings[skill]?.length) return;
+      const button=document.createElement('button');
+      button.type='button';button.textContent=skill;button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',panel.id);tag.replaceWith(button);
+      button.addEventListener('click',()=>{
+        const closing=selected===button;
+        section.querySelectorAll('.skill-cloud button').forEach(b=>b.setAttribute('aria-expanded','false'));
+        section.querySelectorAll('.skill-evidence').forEach(p=>{p.hidden=true;p.replaceChildren();});
+        selected=closing?null:button;if(closing)return;
+        button.setAttribute('aria-expanded','true');panel.hidden=false;
+        const heading=document.createElement('h4');heading.textContent=skill+' in practice';panel.append(heading);
+        const matches=mappings[skill]||[];
+        matches.forEach(i=>{
+          const link=document.createElement('button');link.type='button';link.className='skill-project';
+          const title=document.createElement('strong');title.textContent=projectDetails[i].title+' ↗';
+          const detail=document.createElement('small');detail.textContent=evidence[i];link.append(title,detail);
+          link.addEventListener('click',()=>{document.querySelectorAll('.project-card')[i].click();});panel.append(link);
+        });
+      });
+    });
+  });
+  projectDialog.addEventListener('close',()=>{if(selected)selected.focus({preventScroll:true});});
+})();
 
 // Gentle reveal on scroll; content remains visible if the browser lacks support.
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -1836,5 +1910,38 @@ say('Three questions. Every day.\n\nType play to begin, or help.');
   
 })();
 </script>
+<script>(()=>{
+const region=document.querySelector('.photo-trail'),layer=region.querySelector('.trail-layer');
+const sources=["Photographs/WhatsApp%20Image%202026-12-04%20at%2021.48.37.jpeg","Photographs/WhatsApp%20Image%202026-12-04%20at%2021.48.38%20(1).jpeg","Photographs/WhatsApp%20Image%202026-12-04%20at%2021.48.38%20(2).jpeg","Photographs/WhatsApp%20Image%202026-12-04%20at%2021.48.38%20(3).jpeg","Photographs/WhatsApp%20Image%202026-12-04%20at%2021.48.38.jpeg","Photographs/WhatsApp%20Image%202026-12-04%20at%2021.48.39%20(1).jpeg","Photographs/WhatsApp%20Image%202026-12-04%20at%2021.48.39%20(2).jpeg","Photographs/WhatsApp%20Image%202026-12-04%20at%2021.48.39%20(3).jpeg","Photographs/WhatsApp%20Image%202026-12-04%20at%2021.48.39.jpeg"],reduced=matchMedia('(prefers-reduced-motion:reduce)');
+let index=0,last=null,lastTime=0;
+sources.forEach(src=>{const image=new Image();image.src=src;});
+function reveal(x,y){
+const rect=region.getBoundingClientRect(),small=innerWidth<=640,maxW=small?165:220,maxH=small?205:270;
+const image=document.createElement('img');image.src=sources[index++%sources.length];image.alt='';image.className='trail-photo';
+const position=()=>{
+  const ratio=image.naturalWidth&&image.naturalHeight?image.naturalWidth/image.naturalHeight:1;
+  const w=Math.min(maxW,maxH*ratio),h=w/ratio;
+  image.style.width=w+'px';image.style.height=h+'px';
+  image.style.left=Math.max(20,Math.min(rect.width-w-20,x-w/2))+'px';
+  image.style.top=Math.max(20,Math.min(rect.height-h-20,y-h/2))+'px';
+};
+image.addEventListener('load',position,{once:true});position();
+const angle=(index%5-2)*5;image.style.transform='rotate('+angle+'deg)';
+if(reduced.matches)layer.replaceChildren(image);else{
+layer.append(image);while(layer.children.length>7)layer.firstElementChild.remove();
+const animation=image.animate([{opacity:0,transform:'rotate('+angle+'deg) scale(.88)'},{opacity:1,transform:'rotate('+angle+'deg) scale(1)',offset:.12},{opacity:1,offset:.7},{opacity:0,transform:'rotate('+angle+'deg) translateY(14px)'}],{duration:2400,easing:'ease-out',fill:'forwards'});
+animation.onfinish=()=>image.remove();
+}
+last={x,y};lastTime=performance.now();
+}
+region.addEventListener('pointermove',event=>{
+if(reduced.matches)return;if(event.pointerType!=='mouse'&&event.buttons===0)return;
+const r=region.getBoundingClientRect(),x=event.clientX-r.left,y=event.clientY-r.top;
+if((!last||Math.hypot(x-last.x,y-last.y)>65)&&performance.now()-lastTime>100)reveal(x,y);
+});
+region.addEventListener('pointerdown',event=>{const r=region.getBoundingClientRect();reveal(event.clientX-r.left,event.clientY-r.top);});
+region.addEventListener('pointerleave',()=>{last=null;});
+region.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();reveal(region.clientWidth*(.3+(index%3)*.2),region.clientHeight*.5);}});
+})();</script>
 </body>
 </html>
