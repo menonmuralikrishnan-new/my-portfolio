@@ -105,6 +105,8 @@ button { font: inherit; }
 .ticker-track b { font-size:18px; font-weight:400; color:var(--champagne); }
 @keyframes marquee { to { transform:translateX(-50%); } }
 .work-section { padding-top:145px; padding-bottom:130px; }
+#work { scroll-margin-top:-125px; }
+@media(max-width:640px) { #work { scroll-margin-top:-75px; } }
 .section-heading { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; }
 .section-heading .eyebrow, .about-section .eyebrow { color:var(--muted); }
 .section-heading h2, .about-section h2, .contact-main h2 { font:500 clamp(3.5rem,7vw,6.4rem)/.98 var(--serif); letter-spacing:-.065em; margin:0; }
@@ -369,6 +371,24 @@ body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring { opacity:1; }
 .easter-egg-active { overflow:hidden; }
 .loader-mark { font:italic clamp(5rem,15vw,12rem)/1 var(--serif); letter-spacing:-.1em; }
 .loader-mark span { color:var(--amber-light); }
+.experience-paper { background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22p%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.65%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20opacity%3D%22.09%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E"); }
+.experience-paper .credential-card { background:rgba(255,248,231,.32);box-shadow:0 5px 20px #35241f06;border-color:var(--line); }
+html[data-theme="dark"] .experience-paper .credential-card { background:#ead6ad05; }
+.experience-paper .credentials-grid { align-items:stretch; }
+.rail-timeline { list-style:none;margin:30px 0 0;padding:0 0 0 24px; }
+.rail-timeline li { position:relative;padding:0 0 30px 22px; }
+.rail-timeline li:last-child { padding-bottom:0; }
+.rail-timeline li:not(:last-child):after { content:"";position:absolute;left:0;top:10px;width:2px;height:100%;transform:translateX(-50%);background:var(--amber); }
+.rail-timeline li:before { content:"";position:absolute;left:0;top:10px;width:12px;height:12px;box-sizing:border-box;transform:translate(-50%,-50%);z-index:1;background:var(--paper);border:2px solid var(--amber);border-radius:50%; }
+.rail-timeline h4 { margin:0 0 9px;color:var(--ink);font:500 19px var(--serif); }
+.rail-timeline p { margin:0; }
+.experience-paper .certificate-rows { list-style:none;padding:0;margin:24px 0 0; }
+.certificate-rows li { display:flex;align-items:flex-start;gap:15px;padding:15px 10px;border-top:1px solid var(--line);transition:background .2s,border-color .2s; }
+.certificate-rows li:hover { background:#bd572d0c;border-color:var(--amber); }
+.certificate-index { font:10px/1.8 var(--mono);color:var(--amber);padding-top:2px; }
+.certificate-rows h4 { margin:0;color:var(--ink);font:500 14px/1.6 var(--sans); }
+.certificate-rows p { margin:3px 0 0;font-size:11px; }
+@media(max-width:640px) { .rail-timeline { padding-left:6px; }.certificate-rows li { padding-inline:0; } }
 .skill-cloud button { border:1px solid var(--line);border-radius:30px;padding:11px 14px;min-height:40px;background:transparent;color:var(--ink);font:10px var(--mono);letter-spacing:.03em; }
 .skill-cloud button:hover,.skill-cloud button[aria-expanded="true"] { background:var(--amber);color:#fff4e4;border-color:var(--amber); }
 .skill-cloud button:focus-visible,.skill-project:focus-visible { outline:2px solid var(--amber-light);outline-offset:4px; }
@@ -550,11 +570,20 @@ html[data-theme="dark"] .interstitial-track i { color:var(--mocha); }
 @media(max-width:767px),(hover:none) and (pointer:coarse) {
   .scroll-track,.goal,.goal-message,.shot-ball { display:none !important; }
 }
-.hero { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:5%;align-content:center;min-height:740px;padding-top:65px;padding-bottom:65px; }
+.hero { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:5%;align-content:center;min-height:650px;padding-top:48px;padding-bottom:48px; }
 .hero-title-wrap { grid-column:1;grid-row:1;padding-top:0; }
 .hero h1.hero-giant { font-size:clamp(3rem,5.7vw,6.2rem);line-height:1; }
 .hero .line-making { font-size:1em;transform:none;margin-left:0;letter-spacing:-.08em; }
-.hero .line-ordinary { align-self:flex-start;margin:8px 0 0; }
+.hero .line-ordinary { align-self:flex-start;margin:0; }
+.hero:before { content:"";position:absolute;inset:0;background:url("Images/hero-contours.svg") center / cover no-repeat;pointer-events:none;z-index:0; }
+body.hero-in-view .grain { opacity:.035; }
+@media(max-width:640px) { .hero:before { background-size:auto 100%;opacity:.7; } }
+/* Sketchbook accents: ink-like underline and quiet graph paper. */
+.hero .line-ordinary em { display:inline-block;position:relative; }
+.hero .line-ordinary em:after { content:"";position:absolute;left:-3%;bottom:-.12em;width:110%;height:.18em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%2024%22%3E%3Cpath%20d%3D%22M5%2013Q80%202%20148%2010T294%208M32%2020Q160%209%20263%2017%22%20fill%3D%22none%22%20stroke%3D%22%23df8050%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;transform:rotate(-2deg);pointer-events:none; }
+#work { position:relative;isolation:isolate; }
+#work:before { content:"";position:absolute;inset:35px 3% 30px;z-index:-1;pointer-events:none;background-image:linear-gradient(#8e776918 1px,transparent 1px),linear-gradient(90deg,#8e776918 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(transparent,#000 18%,#000 72%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 72%,transparent); }
+html[data-theme="dark"] #work:before { background-image:linear-gradient(#ead6ad0d 1px,transparent 1px),linear-gradient(90deg,#ead6ad0d 1px,transparent 1px); }
 .hero-bottom { grid-column:1;grid-row:2;margin-top:32px;gap:20px; }
 .hero-bottom .scroll-note { display:none; }
 #daily-trivia { grid-column:2;grid-row:1 / span 2;align-self:center;width:100%;max-width:none;margin:0; }
@@ -654,6 +683,31 @@ html[data-theme="dark"] .about-section h2 em { color:#df8050; }
 .trail-credit a{text-decoration:underline}
 @media(max-width:640px){.photo-trail{height:320px}.trail-photo{max-width:165px;max-height:205px}}
 
+
+/* Horizontal project panels with modest hover expansion. */
+#work .project-grid { display:flex;gap:12px;align-items:stretch; }
+#work .project-card { flex:1 1 0;width:auto;min-width:0;margin:0;padding:14px;display:flex;flex-direction:column;border:1px solid #ead6ad33;border-radius:8px;background:#35241f;color:#f4e8d1;overflow:hidden;transition:flex .45s ease,border-color .25s; }
+#work .project-card:hover,#work .project-card:focus-visible { flex:1.4 1 0;transform:none;border-color:#df8050; }
+#work .project-card:focus-visible { outline:2px solid #df8050;outline-offset:4px; }
+#work .project-art.animated-cover { height:240px;aspect-ratio:auto;width:calc(100% + 28px);margin:-14px -14px 0;background:#35241f;transform:none;filter:none;flex-shrink:0; }
+#work .project-media img { object-fit:cover;width:100%;height:100%; }
+#work .project-info { align-items:flex-start;gap:8px;padding-top:15px;flex:1; }
+#work .project-info h3 { font-size:clamp(20px,1.8vw,28px);line-height:1.18;letter-spacing:-.025em;overflow-wrap:normal; }
+#work .project-info h3 em { color:#df8050; }
+#work .project-type { color:#c7b3a1;font-size:9px;line-height:1.6;display:block; }
+#work .project-arrow { width:26px;height:26px;font-size:16px;border-color:#ead6ad55; }
+#work .project-summary { display:none; }
+#work .project-card:after { content:"VIEW PROJECT ↗";margin-top:24px;padding-top:15px;border-top:1px solid #ead6ad33;font:9px var(--mono);letter-spacing:.06em;color:#df8050; }
+@media(max-width:1100px) {
+ #work .project-grid { overflow-x:auto;scroll-snap-type:x proximity;padding:6px 4px 20px; }
+ #work .project-card,#work .project-card:hover,#work .project-card:focus-visible { flex:0 0 260px;scroll-snap-align:start; }
+}
+@media(max-width:640px) {
+ #work .project-card,#work .project-card:hover,#work .project-card:focus-visible { flex-basis:78vw; }
+ #work .project-art.animated-cover { height:250px; }
+ #work .project-info h3 { font-size:26px; }
+}
+
 </style>
 </head>
 <body>
@@ -695,27 +749,27 @@ html[data-theme="dark"] .about-section h2 em { color:#df8050; }
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> 01 / THE PLAYGROUND</p><h2>My<em> Projects.</em></h2></div><p class="section-aside">A few experiments, ideas<br>and things made real.</p></div>
       <div class="project-grid">
         <a class="project-card project-large" href="https://github.com/menonmuralikrishnan-new/news-telegram-bot" target="_blank" rel="noreferrer">
-          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/news-bot.svg" alt="News Telegram Bot animated project illustration" width="600" height="360" class="is-active"></div></div>
+          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/panel-1.svg" alt="Illustrated project cover" width="600" height="360" class="is-active"></div></div>
           <div class="project-info"><div><span class="project-type mono">PYTHON · RSS · AUTOMATION</span><h3>News <em>Telegram Bot</em></h3></div><span class="project-arrow">↗</span></div>
           <p class="project-summary">A news-processing pipeline that fetches, filters, ranks, and selects articles before delivering curated updates to Telegram.</p>
         </a>
         <a class="project-card project-offset" href="https://github.com/menonmuralikrishnan-new/railway-network-operations-backend" target="_blank" rel="noreferrer">
-          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/railip.svg" alt="Railway Network Operations animated project illustration" width="600" height="360" class="is-active"></div></div>
+          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/panel-2.svg" alt="Illustrated project cover" width="600" height="360" class="is-active"></div></div>
           <div class="project-info"><div><span class="project-type mono">EXPRESS · MYSQL · REST API</span><h3>Railway Network <em>Operations</em></h3></div><span class="project-arrow">↗</span></div>
           <p class="project-summary">An authenticated network-operations dashboard backend for managing railway LAN, loopback, terminal, and WAN circuit inventory.</p>
         </a>
         <a class="project-card project-large" href="https://github.com/menonmuralikrishnan-new/sdn-topology-change-detector" target="_blank" rel="noreferrer">
-          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/sdn-topology.svg" alt="SDN Topology Change Detector animated project illustration" width="600" height="360" class="is-active"></div></div>
+          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/panel-3.svg" alt="Illustrated project cover" width="600" height="360" class="is-active"></div></div>
           <div class="project-info"><div><span class="project-type mono">PYTHON · SOFTWARE-DEFINED NETWORKING</span><h3>SDN Topology <em>Change Detector</em></h3></div><span class="project-arrow">↗</span></div>
           <p class="project-summary">A POX and Mininet-based monitoring script that detects and logs real-time topology changes in SDN environments.</p>
         </a>
         <a class="project-card project-offset" href="https://github.com/menonmuralikrishnan-new/37_climber" target="_blank" rel="noreferrer">
-          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/ladder.svg" alt="37 Climber animated project illustration" width="600" height="360" class="is-active"></div></div>
+          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/panel-4.svg" alt="Illustrated project cover" width="600" height="360" class="is-active"></div></div>
           <div class="project-info"><div><span class="project-type mono">PYTHON · GAME DEVELOPMENT</span><h3>37 <em>Climber</em></h3></div><span class="project-arrow">↗</span></div>
           <p class="project-summary">A Python/Pygame implementation of Climber focused on interactive gameplay and game-loop fundamentals.</p>
         </a>
         <a class="project-card project-wide" href="#contact">
-          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/expense-management.svg" alt="Expense Tracker animated project illustration" width="600" height="360" class="is-active"></div></div>
+          <div class="project-art has-media animated-cover"><div class="project-media"><img src="Images/project-covers/panel-5.svg" alt="Illustrated project cover" width="600" height="360" class="is-active"></div></div>
           <div class="project-info"><div><span class="project-type mono">REACT · NODE.JS · MYSQL</span><h3>Expense <em>Tracker</em></h3></div><span class="project-arrow">↗</span></div>
           <p class="project-summary">A full-stack personal-finance application built with React, Node.js, Vite, and MySQL for managing income and expenses.</p>
         </a>
@@ -762,24 +816,27 @@ I like having something to work towards, whether it's a project, a new skill or 
       </div>
     </section>
 
-    <section class="credentials-section section-pad color-stage" aria-label="Experience and certifications">
+    <section class="credentials-section experience-paper section-pad color-stage" aria-label="Experience and certifications">
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> 04 / EXPERIENCE & CERTIFICATES</p><h2>Experience &<br><em>certificates.</em></h2></div><p class="section-aside">Hands-on systems work<br>and continuing education.</p></div>
       <div class="credentials-grid">
         <article class="credential-card">
           <span class="project-type mono">INTERNSHIP · INDIAN RAILWAYS</span>
           <h3>CRIS — Centre for Railway Information Systems</h3>
-          <p>Summer Intern. Developed a Node.js and MySQL network dashboard for South and South Western Railways to track LAN/WAN circuits and station inventory.</p>
-          <p>Automated OSPF-area validation and IP-capacity detection, removing manual cross-checking and helping prevent incorrect assignments.</p>
+          <p class="internship-role">Summer Intern · South &amp; South Western Railways</p>
+          <ol class="rail-timeline">
+            <li><h4>Built the dashboard</h4><p>Developed a Node.js and MySQL dashboard to track LAN/WAN circuits and station inventory.</p></li>
+            <li><h4>Automated validation</h4><p>Added OSPF-area validation and IP-capacity detection, removing manual cross-checking and helping prevent incorrect assignments.</p></li>
+          </ol>
         </article>
         <article class="credential-card">
           <span class="project-type mono">CERTIFICATIONS</span>
           <h3>Always learning</h3>
-          <ul>
-            <li>Google Project Management Specialization — Google</li>
-            <li>AWS Fundamentals of Machine Learning and AI</li>
-            <li>Python (Basics) — HackerRank</li>
-            <li>C (Basics) — HackerRank</li>
-            <li>Summer Internship at CRIS, Indian Railways</li>
+          <ul class="certificate-rows">
+            <li><span class="certificate-index" aria-hidden="true">01</span><div><h4>Project Management Specialization</h4><p>Google</p></div></li>
+            <li><span class="certificate-index" aria-hidden="true">02</span><div><h4>Fundamentals of Machine Learning and AI</h4><p>AWS</p></div></li>
+            <li><span class="certificate-index" aria-hidden="true">03</span><div><h4>Python (Basics)</h4><p>HackerRank</p></div></li>
+            <li><span class="certificate-index" aria-hidden="true">04</span><div><h4>C (Basics)</h4><p>HackerRank</p></div></li>
+            <li><span class="certificate-index" aria-hidden="true">05</span><div><h4>Summer Internship</h4><p>CRIS · Indian Railways</p></div></li>
           </ul>
         </article>
       </div>
@@ -856,6 +913,12 @@ easterEgg?.addEventListener("close", () => {
   reduced.addEventListener('change', schedule);
   draw();
 })();
+if ('IntersectionObserver' in window) {
+  const heroGrainObserver = new IntersectionObserver(entries => {
+    document.body.classList.toggle('hero-in-view', entries[0].isIntersecting);
+  }, {threshold:.3});
+  heroGrainObserver.observe(document.querySelector('.hero'));
+}
 const currentYear = new Date().getFullYear();
 
 const yearElement = document.querySelector("#year");
@@ -1260,7 +1323,7 @@ if ("IntersectionObserver" in window && stages.length) {
 <script>
 (() => {
 const root=document.querySelector('#daily-trivia').attachShadow({mode:'open'});
-root.innerHTML="<style>\n*{box-sizing:border-box}:host{margin:0;display:grid;place-items:center;padding:0;background:transparent;color:#ead6ad;font:14px/1.9 Consolas,monospace}main{width:min(640px,100%)}h1{font:40px Georgia;margin:0 0 24px}section{background:#191614;border:1px solid #725443;border-radius:10px;overflow:hidden;box-shadow:0 22px 70px #160c1855}header{padding:12px 22px;background:#28211d;display:flex;justify-content:space-between;font-size:12px;color:#c6ae99}.screen{padding:24px}#output{white-space:pre-wrap;min-height:160px;overflow-wrap:anywhere}form{display:flex;align-items:center;gap:12px;border-bottom:1px solid #79583e}label,button{color:#df8050}input{background:none;border:0;color:#f4e8d1;font:16px Consolas;width:100%;min-width:0;outline:none;padding:14px 0}form:focus-within{border-color:#df8050}button{border:0;background:none;cursor:pointer;font-size:22px}button:focus-visible{outline:2px solid #df8050}footer{color:#ad9582;font-size:11px;margin-top:16px}\nheader{align-items:center;gap:14px}.window-dots{display:flex;gap:7px;order:3}.window-dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.window-dots i:nth-child(2){background:#febc2e}.window-dots i:nth-child(3){background:#28c840}.terminal-title{flex:1}\n</style><main><section aria-label=\"Trivia terminal\"><header><span class=\"window-dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span><span class=\"terminal-title\">daily rabbit hole</span><span id=\"timer\"></span></header><div class=\"screen\"><div id=\"output\" role=\"status\" aria-live=\"polite\"></div><form id=\"form\"><label for=\"input\">&gt;</label><input id=\"input\" aria-label=\"Command or answer\" placeholder=\"type play or help\" autocomplete=\"off\" maxlength=\"200\"><button aria-label=\"Submit\">↵</button></form></div></section><footer>Saved in this browser · Reset at midnight IST <span id=\"notice\"></span></footer></main>";
+root.innerHTML="<style>\n*{box-sizing:border-box}:host{margin:0;display:grid;place-items:center;padding:0;background:transparent;color:#ead6ad;font:14px/1.9 Consolas,monospace}main{width:min(640px,100%)}h1{font:40px Georgia;margin:0 0 24px}section{background:#191614;border:1px solid #725443;border-radius:10px;overflow:hidden;box-shadow:0 22px 70px #160c1855}header{padding:12px 22px;background:#28211d;display:flex;justify-content:space-between;font-size:12px;color:#c6ae99}.screen{padding:24px}#output{white-space:pre-wrap;min-height:115px;overflow-wrap:anywhere}form{display:flex;align-items:center;gap:12px;border-bottom:1px solid #79583e}label,button{color:#df8050}input{background:none;border:0;color:#f4e8d1;font:16px Consolas;width:100%;min-width:0;outline:none;padding:14px 0}form:focus-within{border-color:#df8050}button{border:0;background:none;cursor:pointer;font-size:22px}button:focus-visible{outline:2px solid #df8050}footer{color:#ad9582;font-size:11px;margin-top:16px}\nheader{align-items:center;gap:14px}.window-dots{display:flex;gap:7px;order:3}.window-dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.window-dots i:nth-child(2){background:#febc2e}.window-dots i:nth-child(3){background:#28c840}.terminal-title{flex:1}\n</style><main><section aria-label=\"Trivia terminal\"><header><span class=\"window-dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span><span class=\"terminal-title\">daily rabbit hole</span><span id=\"timer\"></span></header><div class=\"screen\"><div id=\"output\" role=\"status\" aria-live=\"polite\"></div><form id=\"form\"><label for=\"input\">&gt;</label><input id=\"input\" aria-label=\"Command or answer\" placeholder=\"type play or help\" autocomplete=\"off\" maxlength=\"200\"><button aria-label=\"Submit\">↵</button></form></div></section><footer>Saved in this browser · Reset at midnight IST <span id=\"notice\"></span></footer></main>";
 
 // 63 questions: three per day, repeating every 21 days. Edit this list to refresh the cycle.
 const bank = [
@@ -1831,7 +1894,7 @@ function acceptsAnswer(input, expected) {
   }
   return distance[a.length][b.length]<=limit;
 }
-const say=s=>$('output').textContent=s;
+const say=s=>{ $('output').textContent=s; };
 function save(){try{localStorage.setItem(key,JSON.stringify(saved));}catch{$('notice').textContent='Storage unavailable; scores last for this visit only.';}}
 function daily(){const day=today();if(!saved.days[day]){const n=Math.floor((Date.now()+19800000)/86400000);saved.days[day]={ids:[0,1,2].map(i=>(n*3+i)%bank.length),results:[]};save();}return saved.days[day];}
 const score=d=>d.results.reduce((s,r)=>s+r.points,0);
