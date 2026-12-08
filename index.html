@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  try {
+    if (sessionStorage.getItem('portfolio-intro-seen')) document.documentElement.classList.add('intro-seen');
+  } catch {}
+  </script>
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#35241f">
   <meta name="description" content="Portfolio of Muralikrishnan Menon — Computer Science student, developer, and systems enthusiast.">
@@ -399,6 +404,16 @@ html[data-theme="dark"] .experience-paper .credential-card { background:#ead6ad0
 .skill-project small { display:block;font:12px/1.7 var(--sans);color:var(--muted);margin-top:6px; }
 .skill-project:hover { border-color:var(--amber); }
 .loader-mark { position:relative; }
+.loader { background:#241915;isolation:isolate;transition:transform .65s cubic-bezier(.76,0,.24,1),visibility .65s; }
+.loader:before { content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#bd572d30,transparent 58%);animation:intro-glow 1.1s ease-out both; }
+.loader:after { content:"";position:absolute;inset:0;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.loader-mark { color:#ead6ad; }
+.loader-mark > span { display:inline-block;-webkit-text-stroke:0;animation:intro-dot .5s .45s both; }
+.loader-hat { -webkit-text-stroke:0;animation-duration:.85s; }
+.loader .loader-bar i { animation-duration:1s; }
+.intro-seen .loader { display:none; }
+@keyframes intro-dot { 0% { opacity:0;transform:translateY(-.12em); } 65% { opacity:1;transform:translateY(.025em); } 100% { opacity:1;transform:translateY(0); } }
+@keyframes intro-glow { from { opacity:.25;transform:scale(.85); } to { opacity:1;transform:scale(1); } }
 .loader-hat { position:absolute;width:.62em;height:.48em;left:-.04em;top:-.25em;overflow:visible;transform-origin:50% 90%;animation:loader-hat-settle 1.1s ease-out both; }
 .loader-spark { position:absolute;width:7px;height:7px;border-radius:50%;background:#ead6ad;box-shadow:0 0 12px #ead6ad66;animation:loader-sparkle 1.3s ease-in-out infinite alternate; }
 .loader-spark.one { left:-25%;top:30%; }.loader-spark.two { right:-28%;top:5%;animation-delay:-.6s; }.loader-spark.three { right:-12%;bottom:8%;animation-delay:-.3s;width:4px;height:4px; }
@@ -1202,21 +1217,16 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 }
 
 
-// Short editorial preloader.
-window.addEventListener("load", () => {
-  const loader = document.querySelector(".loader");
-
-  if (loader) {
-    setTimeout(() => {
-      loader.classList.add("done");
-    }, 1150);
-  }
-});
-
-// Safety fallback
-setTimeout(() => {
-  document.querySelector(".loader")?.classList.add("done");
-}, 4000);
+// Play once per tab, without waiting for every photograph to download.
+(() => {
+  const loader = document.querySelector('.loader');
+  const skip = document.documentElement.classList.contains('intro-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finish = () => {
+    loader?.classList.add('done');
+    try { sessionStorage.setItem('portfolio-intro-seen','1'); } catch {}
+  };
+  if(skip) finish(); else setTimeout(finish,1050);
+})();
 
 // Custom cursor on fine-pointer devices.
 const cursorDot = document.querySelector(".cursor-dot");
