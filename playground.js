@@ -1,7 +1,42 @@
 (() => {
   const host = document.querySelector('#daily-trivia');
   const cards = document.createElement('div'); cards.className = 'play-cards';
-  cards.innerHTML = `<button class="play-card kick-card" data-game="kick"><svg viewBox="0 0 160 150" aria-hidden="true"><rect x="5" y="12" width="150" height="133" rx="12" fill="#38674f"/><path d="M20 125V30H140V125Z M20 75H140 M80 30V125" fill="none" stroke="#c2d3a2" opacity=".5"/><circle cx="80" cy="75" r="24" fill="none" stroke="#c2d3a2" opacity=".5"/><path d="M92 49V23H145V49 M100 23V49 M110 23V49 M120 23V49 M130 23V49 M140 23V49 M92 36H145" stroke="#f6e8c8" fill="none" stroke-width="2"/><circle cx="55" cy="57" r="10" fill="#dba078"/><path d="M45 54Q45 39 65 49L64 54" fill="#35241f"/><path d="M43 70L32 84M65 70L76 83" stroke="#dba078" stroke-width="7" stroke-linecap="round"/><path d="M43 66H65L69 93H40Z" fill="#db4539"/><text x="49" y="86" fill="#fff2d9" font-size="20" font-weight="bold">7</text><path d="M46 96L43 117M61 96L73 109" stroke="#dfaa81" stroke-width="7"/><path d="M40 92H69V102H40" fill="#232e30"/><path d="M40 120H50M70 112H82" stroke="#201c19" stroke-width="7" stroke-linecap="round"/><g class="art-ball"><circle cx="100" cy="120" r="12" fill="#fff2d9"/><path d="M100 113L107 118L104 126H96L93 118Z" fill="#35241f"/></g></svg><span><span class="card-label">A little extra time</span><strong>Free Kick Club</strong><p>Five shots. Make them count.</p><span class="card-action">Play a round ↗</span><span class="card-stat" id="kick-best-card">Personal best: 0 / 5</span></span></button>
+  cards.innerHTML = `<button class="play-card kick-card" data-game="kick"><svg viewBox="0 0 200 180" aria-hidden="true">
+<defs><linearGradient id="fc-turf" x2=".3" y2="1"><stop stop-color="#517e61"/><stop offset="1" stop-color="#213e33"/></linearGradient><linearGradient id="fc-shirt" x2="1" y2="1"><stop stop-color="#ef6551"/><stop offset=".6" stop-color="#cb3833"/><stop offset="1" stop-color="#8f242c"/></linearGradient><pattern id="fc-net" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M9 0H0V9" fill="none" stroke="#e6e4cd" stroke-width=".8" opacity=".6"/></pattern></defs>
+<rect x="2" y="4" width="196" height="172" rx="18" fill="url(#fc-turf)"/>
+<path d="M25 176L82 49H110L77 176M130 176L140 49H166L182 176" fill="#c1d7a4" opacity=".06"/>
+<path d="M6 157L45 67H176L194 157ZM30 108H183M57 67L48 86H176L173 67" fill="none" stroke="#d7e1b5" stroke-width="1.4" opacity=".4"/>
+<ellipse cx="91" cy="152" rx="48" ry="8" fill="#142b25" opacity=".55"/>
+<!-- Recessed net and side supports give the goal depth. -->
+<path d="M99 28H178L191 82H113Z" fill="#213b32" opacity=".8"/>
+<path d="M99 28H178L191 82H113Z" fill="url(#fc-net)"/>
+<path d="M99 28L113 43H188M178 28L188 43V82H191M113 43V82" fill="none" stroke="#b0c2ad" stroke-width="2"/>
+<path d="M99 82V28H178V82" fill="none" stroke="#fff2d7" stroke-width="4" stroke-linejoin="round"/>
+<path d="M101 29H176" stroke="#fffaf0" stroke-width="1"/>
+<!-- Rear-view number seven approaching the goal. -->
+<g transform="translate(27 22) scale(.86)"><g stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 96L36 119L29 143M60 97Q65 109 64 120L69 143" stroke="#bd815c" stroke-width="12" fill="none"/>
+<path d="M34 125L29 143M65 127L69 143" stroke="#f2e9d3" stroke-width="12" fill="none"/>
+<path d="M24 141L35 144L34 151H16Q12 147 24 141Z M64 141L74 141L85 148Q88 152 82 152H64Z" fill="#172825" stroke="#101b19" stroke-width="1.5"/>
+<path d="M34 45L21 63L11 58M66 45L78 56L88 43" stroke="#d49a72" stroke-width="10" fill="none"/>
+<!-- Sleeves follow exactly the same arm centreline and overlap the skin. -->
+<path d="M34 45L27 55M66 45L73 51" stroke="#d43d39" stroke-width="14" fill="none"/>
+
+<path d="M35 83L30 103L45 108L50 93L55 108L71 103L65 83Z" fill="#213332"/>
+<path d="M34 89L32 100M66 89L69 100" stroke="#f5e6cb" stroke-width="2"/>
+<path d="M42 35Q50 39 58 35L68 42L64 65L66 86Q50 91 34 86L36 65L32 42Z" fill="#d43d39"/>
+<path d="M36 47L38 77L35 85M64 47L62 77L65 85" fill="none" stroke="#14282a" stroke-opacity=".18" stroke-width="3"/>
+<path d="M43 29V38Q50 42 57 38V29" fill="#bf8059"/>
+<path d="M42 37Q50 43 58 37" stroke="#f2dfbe" stroke-width="2.5" fill="none"/>
+<path d="M38 17Q39 5 51 6Q63 7 63 18L61 28Q56 36 49 34Q40 32 38 23Z" fill="#d49a72"/>
+<path d="M38 18Q35 8 41 4Q47 0 53 3Q62 2 64 13L60 20L58 15Q50 18 42 15L40 21Z" fill="#302721"/>
+
+<path d="M43 53H57L47 76" fill="none" stroke="#fff1d6" stroke-width="4.5"/>
+<path d="M39 83L45 84M56 84L61 83" stroke="#f3dcc0" stroke-width="1.5"/>
+</g></g>
+<ellipse cx="143" cy="150" rx="16" ry="4" fill="#132b24" opacity=".6"/>
+<g><circle cx="143" cy="138" r="13" fill="#fff0d1" stroke="#ddcfaf" stroke-width="1"/><path d="M143 131L150 136L147 144H139L136 136Z M133 130L135 135L131 140 M151 128L151 133L155 135 M136 148L138 145 M151 147L148 144" fill="#303b33" stroke="#303b33" stroke-width="1.4"/><path d="M136 136L132 132M150 136L153 132M143 131V126" stroke="#827d66" stroke-width=".8"/></g>
+</svg><span><span class="card-label">A little extra time</span><strong>Free Kick Club</strong><p>Five shots. Make them count.</p><span class="card-action">Play a round ↗</span><span class="card-stat" id="kick-best-card">Personal best: 0 / 5</span></span></button>
   <button class="play-card rabbit-card" data-game="rabbit"><svg viewBox="0 0 160 150" aria-hidden="true"><circle cx="78" cy="73" r="60" fill="#bc6237"/><ellipse cx="78" cy="119" rx="57" ry="18" fill="#48291f"/><g class="rabbit-ear"><ellipse cx="63" cy="57" rx="12" ry="35" fill="#f2dfbc" transform="rotate(-15 63 57)"/><ellipse cx="63" cy="56" rx="5" ry="25" fill="#dc9677" transform="rotate(-15 63 56)"/></g><ellipse cx="91" cy="55" rx="12" ry="35" fill="#f2dfbc" transform="rotate(12 91 55)"/><ellipse cx="91" cy="55" rx="5" ry="25" fill="#dc9677" transform="rotate(12 91 55)"/><ellipse cx="78" cy="96" rx="30" ry="27" fill="#f2dfbc"/><circle cx="67" cy="92" r="3" fill="#35241f"/><circle cx="88" cy="92" r="3" fill="#35241f"/><path d="M74 101H82L78 105Z" fill="#ab583f"/><ellipse cx="53" cy="117" rx="12" ry="6" fill="#f2dfbc"/><ellipse cx="104" cy="117" rx="12" ry="6" fill="#f2dfbc"/><g stroke="#f3c569" stroke-width="3" fill="none"><circle cx="132" cy="44" r="16"/><path d="M132 44V33M132 44L140 48M127 23H137"/></g><text x="20" y="53" fill="#f3c569" font-size="27" font-family="Georgia">?</text></svg><span><span class="card-label">Your daily detour</span><strong>Daily Rabbit Hole</strong><p>Three questions. How deep can you go?</p><span class="card-action" id="rabbit-action">Today’s challenge ↗</span><span class="card-stat" id="rabbit-stat">Total: 0 points</span></span></button>`;
   host.before(cards);
   const rabbit = document.createElement('dialog'); rabbit.className='game-dialog'; rabbit.id='rabbit-dialog';rabbit.setAttribute('aria-labelledby','rabbit-heading');
